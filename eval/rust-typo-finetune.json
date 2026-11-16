@@ -1,0 +1,609 @@
+{
+  "selection": "Highest mean of overall and short-label typo top-one accuracy among development gate passers. Ties favor expanded semantic nDCG, then the lower learning rate.",
+  "selected": "rust-typo-gain0.5-lr0.000005-6",
+  "scope": "Synthetic typo development, expanded calibration/development, and navigation development. No reserved data read.",
+  "baseline": {
+    "hits": 881,
+    "count": 1248,
+    "shortHits": 120,
+    "shortCount": 300,
+    "score": 0.5529647435897436
+  },
+  "results": [
+    {
+      "dir": "rust-typo-gain0.5-lr0.000005-10",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000005-6",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.00002-3",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.0001-1",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.000001-1",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.0001-10",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.00002-10",
+      "hits": 885,
+      "count": 1248,
+      "shortHits": 122,
+      "shortCount": 300,
+      "score": 0.5579006410256411
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.0001-6",
+      "hits": 885,
+      "count": 1248,
+      "shortHits": 122,
+      "shortCount": 300,
+      "score": 0.5579006410256411
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000001-10",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 121,
+      "shortCount": 300,
+      "score": 0.5550320512820512
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000001-6",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 121,
+      "shortCount": 300,
+      "score": 0.5550320512820512
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000005-1",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 121,
+      "shortCount": 300,
+      "score": 0.5550320512820512
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.00002-6",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 121,
+      "shortCount": 300,
+      "score": 0.5550320512820512
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.000005-1",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 121,
+      "shortCount": 300,
+      "score": 0.5550320512820512
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.0001-3",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5533653846153846
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000005-3",
+      "hits": 881,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5529647435897436
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.000001-10",
+      "hits": 881,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5529647435897436
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.000001-6",
+      "hits": 881,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5529647435897436
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.000005-3",
+      "hits": 881,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5529647435897436
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.00002-1",
+      "hits": 881,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5529647435897436
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.00002-6",
+      "hits": 881,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5529647435897436
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.0001-1",
+      "hits": 881,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5529647435897436
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.0005-1",
+      "hits": 881,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5529647435897436
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.0005-6",
+      "hits": 881,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5529647435897436
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.0001-3",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 119,
+      "shortCount": 300,
+      "score": 0.5516987179487179
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000001-1",
+      "hits": 879,
+      "count": 1248,
+      "shortHits": 118,
+      "shortCount": 300,
+      "score": 0.5488301282051282
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.000001-3",
+      "hits": 879,
+      "count": 1248,
+      "shortHits": 118,
+      "shortCount": 300,
+      "score": 0.5488301282051282
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.000005-10",
+      "hits": 879,
+      "count": 1248,
+      "shortHits": 118,
+      "shortCount": 300,
+      "score": 0.5488301282051282
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.000005-6",
+      "hits": 879,
+      "count": 1248,
+      "shortHits": 118,
+      "shortCount": 300,
+      "score": 0.5488301282051282
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.00002-10",
+      "hits": 879,
+      "count": 1248,
+      "shortHits": 118,
+      "shortCount": 300,
+      "score": 0.5488301282051282
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.0005-3",
+      "hits": 877,
+      "count": 1248,
+      "shortHits": 118,
+      "shortCount": 300,
+      "score": 0.5480288461538461
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.0001-10",
+      "hits": 879,
+      "count": 1248,
+      "shortHits": 116,
+      "shortCount": 300,
+      "score": 0.5454967948717949
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.0005-1",
+      "hits": 879,
+      "count": 1248,
+      "shortHits": 116,
+      "shortCount": 300,
+      "score": 0.5454967948717949
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.0005-6",
+      "hits": 878,
+      "count": 1248,
+      "shortHits": 116,
+      "shortCount": 300,
+      "score": 0.5450961538461538
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.0001-6",
+      "hits": 878,
+      "count": 1248,
+      "shortHits": 116,
+      "shortCount": 300,
+      "score": 0.5450961538461538
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000001-3",
+      "hits": 877,
+      "count": 1248,
+      "shortHits": 116,
+      "shortCount": 300,
+      "score": 0.5446955128205128
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.00002-3",
+      "hits": 877,
+      "count": 1248,
+      "shortHits": 116,
+      "shortCount": 300,
+      "score": 0.5446955128205128
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.0005-10",
+      "hits": 878,
+      "count": 1248,
+      "shortHits": 115,
+      "shortCount": 300,
+      "score": 0.5434294871794872
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.00002-1",
+      "hits": 876,
+      "count": 1248,
+      "shortHits": 115,
+      "shortCount": 300,
+      "score": 0.5426282051282051
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.0005-3",
+      "hits": 876,
+      "count": 1248,
+      "shortHits": 115,
+      "shortCount": 300,
+      "score": 0.5426282051282051
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.0005-10",
+      "hits": 875,
+      "count": 1248,
+      "shortHits": 115,
+      "shortCount": 300,
+      "score": 0.5422275641025641
+    }
+  ],
+  "regressionResults": [
+    {
+      "dir": "packages/model/experiments/navigation-align0p5-seed29-word085",
+      "hits": 881,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5529647435897436,
+      "overallNdcg5": 0.466368764776786,
+      "semanticNdcg5": 0.46541414718246904,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000005-10",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667,
+      "overallNdcg5": 0.46603923777104633,
+      "semanticNdcg5": 0.4650840306829802,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000005-6",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667,
+      "overallNdcg5": 0.466368764776786,
+      "semanticNdcg5": 0.46541414718246904,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.00002-3",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667,
+      "overallNdcg5": 0.466368764776786,
+      "semanticNdcg5": 0.46541414718246904,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.0001-1",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667,
+      "overallNdcg5": 0.46538018375956675,
+      "semanticNdcg5": 0.46442379768400244,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.000001-1",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667,
+      "overallNdcg5": 0.46505065675382706,
+      "semanticNdcg5": 0.46409368118451366,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.0001-10",
+      "hits": 884,
+      "count": 1248,
+      "shortHits": 123,
+      "shortCount": 300,
+      "score": 0.5591666666666667,
+      "overallNdcg5": 0.4627016123309953,
+      "semanticNdcg5": 0.46174043453552305,
+      "semanticCoverage": 0.49105545617173524,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5350186815087575,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.00002-10",
+      "hits": 885,
+      "count": 1248,
+      "shortHits": 122,
+      "shortCount": 300,
+      "score": 0.5579006410256411,
+      "overallNdcg5": 0.46538018375956675,
+      "semanticNdcg5": 0.46442379768400244,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.0001-6",
+      "hits": 885,
+      "count": 1248,
+      "shortHits": 122,
+      "shortCount": 300,
+      "score": 0.5579006410256411,
+      "overallNdcg5": 0.4630311393367351,
+      "semanticNdcg5": 0.46207055103501193,
+      "semanticCoverage": 0.49105545617173524,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000001-10",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 121,
+      "shortCount": 300,
+      "score": 0.5550320512820512,
+      "overallNdcg5": 0.46603923777104633,
+      "semanticNdcg5": 0.4650840306829802,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000001-6",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 121,
+      "shortCount": 300,
+      "score": 0.5550320512820512,
+      "overallNdcg5": 0.46570971076530654,
+      "semanticNdcg5": 0.4647539141834913,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.000005-1",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 121,
+      "shortCount": 300,
+      "score": 0.5550320512820512,
+      "overallNdcg5": 0.46570971076530654,
+      "semanticNdcg5": 0.4647539141834913,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain0.5-lr0.00002-6",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 121,
+      "shortCount": 300,
+      "score": 0.5550320512820512,
+      "overallNdcg5": 0.46570971076530654,
+      "semanticNdcg5": 0.4647539141834913,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.000005-1",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 121,
+      "shortCount": 300,
+      "score": 0.5550320512820512,
+      "overallNdcg5": 0.46538018375956675,
+      "semanticNdcg5": 0.46442379768400244,
+      "semanticCoverage": 0.49463327370304117,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    },
+    {
+      "dir": "rust-typo-gain1-lr0.0001-3",
+      "hits": 882,
+      "count": 1248,
+      "shortHits": 120,
+      "shortCount": 300,
+      "score": 0.5533653846153846,
+      "overallNdcg5": 0.466368764776786,
+      "semanticNdcg5": 0.46541414718246904,
+      "semanticCoverage": 0.4937388193202147,
+      "noMatchSemanticRate": 0.03977272727272727,
+      "navigationNdcg5": 0.5299629247083664,
+      "passed": true
+    }
+  ],
+  "candidate": {
+    "directory": "packages/model/experiments/rust-typo-gain0.5-lr0.000005-6",
+    "modelId": "rust-typo-gain0.5-lr0.000005-6",
+    "manifestSha256": "ad118fdfbda05379246f46dba9d83d297ad94f1656d4abad2ee653071551d36c",
+    "payloadSha256": "fcb4be56a9a8ddb82e02de9ae31f0822e2e211b4dc65e61cc24dc285620dd6a2",
+    "payloadBytes": 32768,
+    "featureVersion": "gpu-search-features-v1",
+    "dimension": 16,
+    "quantizationBits": [
+      8
+    ]
+  },
+  "floorChecks": {
+    "semanticNdcgFloor": true,
+    "semanticCoverageFloor": true,
+    "noMatchBudget": true,
+    "transferRawOverallFloor": true,
+    "transferCombinedOverallFloor": true,
+    "expandedOverallRegression": true,
+    "transferOverallRegression": true
+  },
+  "knownDemoQueries": [
+    {
+      "modelId": "navigation-align0p5-seed29-word085",
+      "queries": {
+        "profle": {
+          "id": "invoices",
+          "label": "Invoices",
+          "score": 0.7021426558494568
+        },
+        "coworkers": {
+          "id": "members",
+          "label": "Members",
+          "score": 0.5980998277664185
+        },
+        "my information": {
+          "id": "profile",
+          "label": "Profile",
+          "score": 0.5281165838241577
+        }
+      }
+    },
+    {
+      "modelId": "rust-typo-gain0.5-lr0.000005-6",
+      "queries": {
+        "profle": {
+          "id": "invoices",
+          "label": "Invoices",
+          "score": 0.7021437883377075
+        },
+        "coworkers": {
+          "id": "members",
+          "label": "Members",
+          "score": 0.5981002449989319
+        },
+        "my information": {
+          "id": "profile",
+          "label": "Profile",
+          "score": 0.5281102657318115
+        }
+      }
+    }
+  ]
+}
