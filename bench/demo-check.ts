@@ -8,7 +8,9 @@ import { loadModel } from '../packages/model/runtime.js';
 const manifest = JSON.parse(readFileSync('packages/model/experiments/navigation-align0p5-seed29-word085/manifest.json', 'utf8'));
 const bytes = readFileSync('packages/model/experiments/navigation-align0p5-seed29-word085/weights.bin');
 const model = await loadModel(manifest, Uint8Array.from(bytes).buffer);
-const server = await preview({ root: 'apps/demo', preview: { host: '127.0.0.1', port: 4180, strictPort: true } });
+const deployment = JSON.parse(readFileSync('vercel.json', 'utf8'));
+const headers = Object.fromEntries(deployment.headers[0].headers.map(({ key, value }: { key: string; value: string }) => [key, value]));
+const server = await preview({ root: 'apps/demo', preview: { host: '127.0.0.1', port: 4180, strictPort: true, headers } });
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROME_CHANNEL ? { channel: process.env.CHROME_CHANNEL } : {}) });
 const url = 'http://127.0.0.1:4180';
 try {

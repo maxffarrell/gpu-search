@@ -14,7 +14,8 @@
     "bench:size:research": "node --import tsx bench/size-research.ts",
     "bench:browser": "node --import tsx bench/browser.ts",
     "release:verify": "pnpm check && pnpm test:contracts && pnpm test:parity && pnpm build && pnpm bench:size",
-    "test:demo": "node --import tsx bench/demo-check.ts"
+    "test:demo": "node --import tsx bench/demo-check.ts",
+    "build:wasm": "node rust/search-kernels/build.mjs"
   },
   "devDependencies": {
     "@types/node": "24.10.1",

@@ -8,3 +8,4 @@ __pycache__/
 .env*
 bench/screenshots/
 .vercel
+/rust/search-kernels/target/

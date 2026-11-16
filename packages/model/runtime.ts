@@ -1,3 +1,4 @@
+import kernelBytes from './search-kernels.generated.js';
 import { features } from './features.js';
 import { INPUT_LIMITS, SearchInputError, normalizeKey, type Candidate } from '../core/src/index.js';
 
@@ -26,6 +27,18 @@ export class ModelIndexDisposedError extends Error {
   constructor() { super('Prepared model index has been disposed'); this.name = 'ModelIndexDisposedError'; }
 }
 const DIMENSION = 16, ELEMENTS = 1024 * DIMENSION;
+type SearchKernels = WebAssembly.Exports & {
+  memory: WebAssembly.Memory;
+  weights_offset(): number;
+  ids_offset(): number;
+  vector_offset(): number;
+  encode(wordCount: number, charCount: number): void;
+};
+let compiledKernels: Promise<WebAssembly.Module> | undefined;
+function compileKernels(): Promise<WebAssembly.Module> {
+  return compiledKernels ??= WebAssembly.compile(Uint8Array.from(atob(kernelBytes), byte => byte.charCodeAt(0)));
+}
+
 function requireAsset(condition: unknown, message: string): asserts condition {
   if (!condition) throw new ModelAssetError(message);
 }
@@ -111,17 +124,20 @@ export async function loadModel(input: unknown, payload: ArrayBuffer): Promise<M
   const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
   const actualHash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
   requireAsset(actualHash === hash, 'Payload SHA-256 mismatch');
+  const kernels = (await WebAssembly.instantiate(await compileKernels())).exports as SearchKernels;
+  const memory = kernels.memory.buffer;
+  const tables = new Float32Array(memory, kernels.weights_offset(), 2 * ELEMENTS);
+  for (const [family, table] of weights.entries()) tables.set(table, family * ELEMENTS);
+  const ids = new Uint16Array(memory, kernels.ids_offset(), 32 + 512);
+  const vector = new Float32Array(memory, kernels.vector_offset(), DIMENSION);
   function encode(text: string): Float32Array {
     if (typeof text !== 'string') throw new TypeError('Expected text string');
-    const extracted = features(text), pooled = new Float32Array(DIMENSION);
-    for (const [family, ids] of [extracted.wordIds, extracted.charIds].entries()) {
-      if (!ids.length) continue;
-      const mean = new Float32Array(DIMENSION), table = weights[family]!;
-      // Preserve repeated occurrences and collisions instead of treating IDs as a set.
-      for (const bucket of ids) for (let d = 0; d < DIMENSION; d++) mean[d] = Math.fround(mean[d]! + table[bucket * DIMENSION + d]!);
-      for (let d = 0; d < DIMENSION; d++) pooled[d] = Math.fround(pooled[d]! + Math.fround(Math.fround(mean[d]! / ids.length) * 0.5));
-    }
-    return normalize(pooled);
+    const { wordIds, charIds } = features(text);
+    // Each call runs synchronously and owns its returned vector.
+    ids.set(wordIds, 0);
+    ids.set(charIds, 32);
+    kernels.encode(wordIds.length, charIds.length);
+    return vector.slice();
   }
   function compose(candidate: Candidate): Float32Array {
     const vectors = [candidate.label, ...candidate.aliases ?? []].map(encode).filter(valid);
