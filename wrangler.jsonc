@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gpu-search",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "gpu-search.maxffarrell.com", "custom_domain": true }],
+  "assets": { "directory": "./apps/demo/dist" }
+}

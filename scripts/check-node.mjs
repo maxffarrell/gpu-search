@@ -11,6 +11,6 @@ if (
   (minor === minimum[0] && patch < minimum[1])
 ) {
   throw new Error(
-    "CVE-2026-111497: use Node.js 26.12.1+ on the 26.x line (or patched Node.js 24.22.1+ where Vercel requires 24.x).",
+    "CVE-2026-111497: use Node.js 26.12.1+ on the 26.x line (or Node.js 24.22.1+ on the 24.x line).",
   );
 }
