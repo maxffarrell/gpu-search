@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.4.1",
+  "packageManager": "pnpm@12.28.0",
   "scripts": {
     "dev": "vite apps/demo --host 127.0.0.1",
     "build": "vite build apps/demo && tsc -p tsconfig.lib.json",
@@ -15,15 +15,17 @@
     "bench:browser": "node --import tsx bench/browser.ts",
     "release:verify": "pnpm check && pnpm test:contracts && pnpm test:parity && pnpm build && pnpm bench:size",
     "test:demo": "node --import tsx bench/demo-check.ts",
-    "preinstall": "node scripts/check-node.mjs"
+    "preinstall": "node scripts/check-node.mjs",
+    "deploy": "pnpm build && wrangler deploy"
   },
   "devDependencies": {
-    "@types/node": "24.10.1",
-    "esbuild": "0.27.2",
-    "playwright": "1.58.2",
-    "tsx": "4.21.0",
-    "typescript": "5.9.3",
-    "vite": "7.3.7"
+    "@types/node": "26.6.11",
+    "esbuild": "0.28.2",
+    "playwright": "1.65.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "wrangler": "4.173.1"
   },
   "engines": {
     "node": "^24.22.1 || ^26.12.1"

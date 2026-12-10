@@ -1,6 +1,6 @@
 # gpu-search
 
-[Try the demo](https://gpu-search.vercel.app) · [How it works](docs/specification.md) · [Verification](docs/verification.md)
+[Try the demo](https://gpu-search.maxffarrell.com) · [How it works](docs/specification.md) · [Verification](docs/verification.md)
 
 Small, private search for command palettes, settings, navigation menus, and action pickers.
 
