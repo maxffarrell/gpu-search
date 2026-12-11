@@ -28,7 +28,7 @@ async function loadModel(...args) {
     }],
   });
   const walk = (path: string): string[] => readdirSync(path, { withFileTypes: true }).flatMap(item => item.isDirectory() ? walk(join(path, item.name)) : [join(path, item.name)]);
-  const resources = walk(directory).filter(path => path !== join(directory, '_headers')).map(path => {
+  const resources = walk(directory).filter(path => path !== join(directory, '_headers') && !path.includes('/assets/potion-')).map(path => {
     const bytes = readFileSync(path);
     return { resource: relative(directory, path), raw: bytes.length,
       brotli: brotliCompressSync(bytes, { params: { [constants.BROTLI_PARAM_QUALITY]: 11, [constants.BROTLI_PARAM_LGWIN]: 22 } }).length,

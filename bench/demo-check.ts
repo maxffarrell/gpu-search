@@ -14,6 +14,10 @@ const url = 'http://127.0.0.1:4180';
 try {
   const page = await browser.newPage();
   const errors: string[] = [], requests: string[] = [], assets: string[] = [];
+  const accuracyRequests: string[] = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.includes('/assets/potion-')) accuracyRequests.push(request.url());
+  });
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => { if (/\.(bin|json)(?:\?|$)/.test(r.url())) assets.push(r.url()); });
   await page.goto(url);
@@ -89,6 +93,45 @@ try {
   assert.deepEqual(requests, [], 'queries and candidate edits make no network requests');
   assert.deepEqual(errors, []);
 
+  assert.deepEqual(accuracyRequests, [], 'lightweight mode never downloads Potion');
+  const accuracyMenu = [
+    'Enroll authenticator', 'Remove authenticator', 'End active sessions',
+    'Generate recovery codes', 'Require password reset', 'View sign-in activity',
+  ].map(label => ({ label, id: label }));
+  await page.locator('#model-mode').selectOption('accuracy');
+  await page.getByText('Accuracy mode is active.', { exact: false }).waitFor();
+  assert.equal(accuracyRequests.length, 3, 'one lazy runtime, one tokenizer and one weight download');
+  requests.length = 0;
+  await page.locator('.editor summary').click();
+  await page.locator('#candidate-json').fill(JSON.stringify(accuracyMenu));
+  await page.locator('#apply').click();
+  await page.locator('#query').fill('find past logins');
+  await page.waitForFunction(() => {
+    const row = document.querySelector<HTMLElement>('#model-results li');
+    return row?.dataset.id === 'View sign-in activity' && Math.abs(Number(row.dataset.score) - 0.4040651) < 2e-4;
+  });
+  await page.locator('#query').fill('Require password reset');
+  await page.waitForFunction(() => document.querySelector('#lexical-results li')?.textContent?.includes('label-equality'));
+  await page.locator('#model-mode').selectOption('lightweight');
+  await page.locator('#model-mode').selectOption('accuracy');
+  await page.getByText('Accuracy mode is active.', { exact: false }).waitFor();
+  assert.deepEqual(requests, [], 'accuracy queries and re-selection do not download assets again');
+  await page.reload();
+  await page.locator('#model-results [data-score]').first().waitFor({ state: 'attached' });
+  assert.equal(await page.locator('#model-mode').inputValue(), 'lightweight');
+  assert.equal(accuracyRequests.length, 3, 'accuracy remains opt-in on reload');
+  assert.deepEqual(errors, []);
+
+  const accuracyFailure = await browser.newPage();
+  await accuracyFailure.route('**/potion-weights-*.bin', route => route.fulfill({ status: 503 }));
+  await accuracyFailure.goto(url);
+  await accuracyFailure.locator('#model-results [data-score]').first().waitFor({ state: 'attached' });
+  await accuracyFailure.locator('#model-mode').selectOption('accuracy');
+  await accuracyFailure.getByText('Accuracy model unavailable.', { exact: false }).waitFor();
+  assert.equal(await accuracyFailure.locator('#model-mode').inputValue(), 'lightweight');
+  await accuracyFailure.waitForFunction(() => document.querySelector('#lexical-results li')?.getAttribute('data-id') === 'members');
+  await accuracyFailure.close();
+
   const missing = await browser.newPage();
   await missing.route('**/*.bin', r => r.abort());
   await missing.goto(url);
@@ -111,6 +154,7 @@ try {
   assert.ok((await zeroPage.locator('#lexical-results').innerText()).includes('Profile'), 'lexical baseline still operates independently');
   await zeroPage.close();
 
+  requests.length = 0;
   mkdirSync('bench/reports', { recursive: true });
   writeFileSync('bench/reports/demo.json', JSON.stringify({ generatedAt: new Date().toISOString(), browser: browser.version(), modelId: model.id, modelSha256: model.hash, manifestSha256: createHash('sha256').update(readFileSync('packages/model/experiments/navigation-align0p5-seed29-word085/manifest.json')).digest('hex'), assets, checks: ['typo/exact/prefix take precedence over real model scores', 'typo search works without model assets', 'model asset fetch', 'CPU scores equal exported-weight inference for six queries', 'arbitrary edited candidate inference', 'missing weights show no model results', 'zero weights eliminate model results', 'Auto/Light/Dark and persistence', 'invalid JSON', 'safe label text', '390px containment', 'zero query/edit requests'], samples, customExpected, requests, errors }, null, 2) + '\n');
   console.log('Real model inference, theme, privacy and failure checks passed');
