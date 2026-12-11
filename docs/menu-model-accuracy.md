@@ -39,3 +39,20 @@ Rank a JSON array of candidate records with id and label fields and optional ali
 uv run --no-project --python 3.12 --with model2vec==0.12.1 \
   python eval/potion-menu.py rank /tmp/potion-menu menu.json "find past logins"
 ```
+
+## Documented-navigation follow-up
+
+The navigation arm adds positive query–destination pairs from the existing KDE
+training split. It applies a cosine alignment loss to those pairs and keeps
+undocumented alternatives out of that loss. The selected 32 KiB checkpoint
+improves software-menu development rank one from 6/22 to 9/22. On the two
+previously inspected transfer regression sets it moves rank one from 16/74 to
+23/74 and from 26/96 to 22/96. Calibrated expanded-development semantic nDCG@5
+falls from 0.465 to 0.460. The mixed results support further experimentation.
+
+Run the same tuning command with the extra objective and a fresh output path.
+
+    uv run python -m training.tune_menus --objective navigation --development path/to/menus.json --output /tmp/navigation-tuning
+
+The reproduced int8 payload SHA-256 is
+`6c64d58dc7de47384e06eaba362b02310c46de6655b1afcf52163a2e058517e5`.

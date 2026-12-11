@@ -18,6 +18,7 @@ from training.train_expanded import Development, Menus, SparseCache, read
 BASELINE = 'packages/model/experiments/navigation-align0p5-seed29-word085'
 TRAIN = Path('data/menu-tuning/train.json')
 ANCHOR = Path('data/expanded')
+NAVIGATION = Path('data/navigation-splits/train.jsonl')
 RATES = (0.001, 0.003, 0.006)
 SEEDS = (17, 29)
 EPOCHS = (1, 2, 4, 8, 12, 18)
@@ -105,11 +106,22 @@ def digest(path):
 def fit(args):
     target = list(authored_rows(TRAIN))
     development = list(development_rows(args.development))
-    overlap = {normalize(row['query']) for row in target} & {normalize(row['query']) for row in development}
+    development_queries = {normalize(row['query']) for row in development}
+    overlap = {normalize(row['query']) for row in target} & development_queries
     if overlap:
         raise ValueError(f'Exact query overlap between tuning and development: {sorted(overlap)}')
     anchor = [row for row in read(ANCHOR / 'train.jsonl') if any(grade >= 2 for grade in row['relevance'].values())]
-    combined = target + anchor
+    alignment = []
+    if args.objective == 'navigation':
+        # The source only documents positive associations. Other candidates
+        # are unjudged, so use each documented pair without negative labels.
+        alignment = [
+            {**row, 'candidates': [candidate], 'relevance': {candidate['id']: 3}}
+            for row in read(NAVIGATION) if normalize(row['query']) not in development_queries
+            for candidate in row['candidates'] if row['relevance'].get(candidate['id'], 0) >= 2
+        ]
+    combined = target + anchor + alignment
+    alignment_start = len(target) + len(anchor)
     cache = SparseCache(texts(combined))
     menus = Menus(combined, cache)
     selection = MenuEvaluation(development)
@@ -125,17 +137,22 @@ def fit(args):
             **{name: digest(ANCHOR / f'{name}.jsonl') for name in ('train', 'dev', 'calibration')}},
         'objective': args.objective, 'candidates': [],
     }
+    if alignment:
+        report['navigationPositivePairs'] = len(alignment)
+        report['dataSha256']['navigationTrain'] = digest(NAVIGATION)
     print('Baseline', baseline, reference, flush=True)
 
     retain = args.objective == 'retain'
     teacher = mx.array(cache.all_vectors(initial)) if retain else None
 
-    def loss(params, unique, qi, ci, positive, judged, target_rows):
+    def loss(params, unique, qi, ci, positive, judged, target_rows, alignment_rows):
         vector = cache.encode(params, unique)
         cosine = mx.sum(vector[qi, None, :] * vector[ci], axis=-1)
         scores = cosine / 0.15
         ranking_loss = mx.logsumexp(mx.where(judged, scores, -1e9), axis=1) - mx.logsumexp(mx.where(positive, scores, -1e9), axis=1)
         if teacher is None:
+            if alignment:
+                return mx.mean(mx.where(alignment_rows, 4 * (1 - cosine[:, 0]) ** 2, ranking_loss))
             return mx.mean(ranking_loss)
         reference_vectors = teacher[unique]
         reference_scores = mx.sum(reference_vectors[qi, None, :] * reference_vectors[ci], axis=-1)
@@ -154,14 +171,18 @@ def fit(args):
             optimizer = AdamW(learning_rate=rate, weight_decay=0.0001)
             for epoch in range(1, EPOCHS[-1] + 1):
                 for queries in np.array_split(rng.permutation(len(target)), 6):
-                    replay = rng.integers(len(target), len(combined), size=len(queries))
-                    indices = np.concatenate([queries, replay])
-                    _, gradient = gradients(params, *menus.batch(indices), mx.array(indices < len(target)))
+                    replay = rng.integers(len(target), alignment_start, size=len(queries))
+                    batches = [queries, replay]
+                    if alignment:
+                        batches.append(rng.integers(alignment_start, len(combined), size=len(queries) // 2))
+                    indices = np.concatenate(batches)
+                    _, gradient = gradients(params, *menus.batch(indices),
+                                            mx.array(indices < len(target)), mx.array(indices >= alignment_start))
                     params = optimizer.apply_gradients(gradient, params)
                     mx.eval(params, optimizer.state)
                 if epoch not in EPOCHS:
                     continue
-                blends = (0.15, 0.30, 0.50) if args.objective == 'blend' else (1.0,)
+                blends = (0.15, 0.30, 0.50) if args.objective in ('blend', 'navigation') else (1.0,)
                 for blend in blends:
                     blended = {name: initial[name] + blend * (value - initial[name]) for name, value in params.items()}
                     deployed = quantized(blended)
@@ -185,7 +206,7 @@ def fit(args):
 
     if best:
         names = {'replay': 'menu-contrastive-v1', 'retain': 'menu-contrastive-retention-v1',
-                 'blend': 'menu-contrastive-blend-v1'}
+                 'blend': 'menu-contrastive-blend-v1', 'navigation': 'menu-navigation-alignment-v2'}
         checkpoint = args.output / names[args.objective]
         checkpoint.mkdir()
         np.savez(checkpoint / 'weights.npz', **best_params)
@@ -206,7 +227,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--development', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--objective', choices=('replay', 'retain', 'blend'), default='blend')
+    parser.add_argument('--objective', choices=('replay', 'retain', 'blend', 'navigation'), default='blend')
     fit(parser.parse_args())
 
 
