@@ -4,7 +4,9 @@
 
 The demo runs on Cloudflare Workers Static Assets. Wrangler publishes only `apps/demo/dist`, including the browser bundle, model manifest, and int8 weights. The demo needs no runtime secrets or server code.
 
-From the repository root, sign in to the Cloudflare account that owns `maxffarrell.com` with `pnpm exec wrangler login`, then run:
+Cloudflare Workers Builds deploys pushes to `main` with the pinned Node and pnpm versions and a frozen pnpm lockfile. Other branches have no automatic deployment.
+
+For a manual redeploy, sign in from the repository root to the Cloudflare account that owns `maxffarrell.com` with `pnpm exec wrangler login`, then run:
 
 ```sh
 pnpm install --frozen-lockfile
