@@ -7,7 +7,7 @@ import { searchResults } from './ranking';
 
 type Candidate = { id: string; label: string; aliases?: readonly string[]; context?: string };
 type Index = Awaited<ReturnType<typeof createIndex>>;
-type Model = Awaited<ReturnType<typeof loadModel>>;
+type Model = Pick<Awaited<ReturnType<typeof loadModel>>, 'id' | 'hash' | 'prepare'>;
 const initial: Candidate[] = [
   { id: 'profile', label: 'Profile' },
   { id: 'profiles', label: 'Profiles' },
@@ -28,12 +28,13 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <p class="intro">Small, local search for software interfaces.</p>
       <label class="sr-only" for="query">Search candidates</label><div class="search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="query" type="search" value="coworkers" placeholder="Search…" autocomplete="off" spellcheck="false" /><kbd aria-hidden="true">/</kbd></div>
       <div class="examples"><span>Try</span><button data-query="profle">profle</button><button data-query="coworkers">coworkers</button><button data-query="my information">my information</button></div>
+      <div class="model-mode"><label for="model-mode">Search model</label><select id="model-mode" aria-describedby="mode-status"><option value="lightweight">Lightweight</option><option value="accuracy">Accuracy (English)</option></select><span id="mode-status" role="status">Accuracy mode downloads about 2 MB once selected.</span></div>
       <section aria-labelledby="search-title"><h2 id="search-title">Results <span>text matches first</span></h2><div id="lexical-results" class="results"></div></section>
       <details class="model-details"><summary>Inspect raw model scores</summary><section aria-labelledby="model-title"><h2 id="model-title">Model scores <span>CPU · cosine</span></h2><div id="model-results" class="results"></div></section></details>
       <p id="run-meta" class="run-meta" role="status" aria-live="polite">Loading model…</p>
       <p class="note">Exact and fuzzy text matches come first. If none match, the model suggests destinations. Suggestions are experimental and can be unrelated; they are not confirmed matches.</p>
       <details class="editor"><summary>Candidate menu <span id="candidate-count"></span></summary><label for="candidate-json">Edit candidate records as JSON. Search and raw model inspection use the same records.</label><textarea id="candidate-json" spellcheck="false" rows="13"></textarea><div class="actions"><button id="apply">Apply menu</button><button id="reset">Reset</button></div><p id="editor-status" role="status" aria-live="polite"></p></details>
-      <details class="model-details"><summary>Model details</summary><p id="model-details">Loading model assets…</p><p>Inference runs locally in your browser. The initial menu contains labels only, without aliases or context. Training sources: CLINC150 (CC BY 3.0), BANKING77 (CC BY 4.0), VS Code settings (MIT), and Xfce/KDE navigation metadata (retained upstream license notices). GNOME navigation metadata is held out from training. See <a href="https://github.com/maxffarrell/gpu-search/blob/main/docs/navigation-data.md">navigation source evidence</a> and GitHub for attribution and evaluation. Results use text matching when available, otherwise learned suggestions. Raw model inspection shows the five highest cosine scores without a relevance cutoff. Scores are not confidence ratings.</p></details>
+      <details class="model-details"><summary>Model details</summary><p id="model-details">Loading model assets…</p><p>Inference runs locally in your browser. The initial menu contains labels only, without aliases or context. Accuracy mode uses quantized <a href="https://huggingface.co/minishlab/potion-base-4M">Potion Base 4M</a> (<a href="/licenses/potion-model2vec.txt">MIT license</a>). The lightweight model’s training sources: CLINC150 (CC BY 3.0), BANKING77 (CC BY 4.0), VS Code settings (MIT), and Xfce/KDE navigation metadata (retained upstream license notices). GNOME navigation metadata is held out from training. See <a href="https://github.com/maxffarrell/gpu-search/blob/main/docs/navigation-data.md">navigation source evidence</a> and GitHub for attribution and evaluation. Results use text matching when available, otherwise learned suggestions. Raw model inspection shows the five highest cosine scores without a relevance cutoff. Scores are not confidence ratings.</p></details>
     </main>
     <footer><span>Inspired by</span><a href="https://gpu-lexer.vercel.app" target="_blank" rel="noreferrer">gpu-lexer ↗</a><a href="https://gpu-time.arikko.dev" target="_blank" rel="noreferrer">gpu-time ↗</a><a href="https://gpu-cron.vercel.app" target="_blank" rel="noreferrer">gpu-cron ↗</a></footer>
   </div>`;
@@ -52,9 +53,15 @@ applyTheme();
 const query = document.querySelector<HTMLInputElement>('#query')!;
 const editor = document.querySelector<HTMLTextAreaElement>('#candidate-json')!;
 const editorStatus = document.querySelector<HTMLParagraphElement>('#editor-status')!;
+const mode = document.querySelector<HTMLSelectElement>('#model-mode')!;
+const modeStatus = document.querySelector<HTMLSpanElement>('#mode-status')!;
+const defaultModeStatus = modeStatus.textContent;
 const runMeta = document.querySelector<HTMLParagraphElement>('#run-meta')!;
 let index: Index | undefined;
 let model: Model | undefined;
+let lightweight: Model | undefined;
+let potion: Promise<Model> | undefined;
+let modeGeneration = 0;
 let preparedModel: ReturnType<Model['prepare']> | undefined;
 let modelState: 'loading' | 'ready' | 'error' = 'loading';
 let candidates: Candidate[] = [];
@@ -147,15 +154,57 @@ async function fetchModel() {
   const [manifest, weights] = await Promise.all([manifestResponse.json(), weightsResponse.arrayBuffer()]);
   return loadModel(manifest, weights);
 }
-void fetchModel().then(loaded => {
+function activateModel(loaded: Model, description: string) {
   const prepared = loaded.prepare(candidates);
   preparedModel?.dispose();
   preparedModel = prepared;
   model = loaded;
   modelState = 'ready';
-  document.querySelector('#model-details')!.textContent = `Model: ${loaded.id} · 32 KiB weights · CPU inference · SHA-256: ${loaded.hash}`;
+  document.querySelector('#model-details')!.textContent = `Model: ${loaded.id} · ${description} · CPU inference · SHA-256: ${loaded.hash}`;
   void search();
+}
+
+mode.value = 'lightweight';
+mode.addEventListener('change', async () => {
+  const current = ++modeGeneration;
+  if (mode.value === 'lightweight') {
+    modeStatus.textContent = defaultModeStatus;
+    if (lightweight) activateModel(lightweight, '32 KiB weights');
+    else {
+      preparedModel?.dispose();
+      preparedModel = undefined;
+      model = undefined;
+      modelState = lightweightFailed ? 'error' : 'loading';
+      document.querySelector('#model-details')!.textContent = lightweightFailed ? 'Lightweight model unavailable.' : 'Loading lightweight model…';
+      void search();
+    }
+    return;
+  }
+
+  modeStatus.textContent = 'Loading accuracy model…';
+  try {
+    potion ??= import('./potion').then(module => module.loadPotion()).catch(error => {
+      potion = undefined;
+      throw error;
+    });
+    const loaded = await potion;
+    if (current !== modeGeneration) return;
+    activateModel(loaded, '64-dimensional int8 weights');
+    modeStatus.textContent = 'Accuracy mode is active. Queries stay on this device.';
+  } catch {
+    if (current !== modeGeneration) return;
+    mode.value = 'lightweight';
+    modeStatus.textContent = 'Accuracy model unavailable. Try selecting it again.';
+  }
+});
+
+let lightweightFailed = false;
+void fetchModel().then(loaded => {
+  lightweight = loaded;
+  if (!model || mode.value === 'lightweight') activateModel(loaded, '32 KiB weights');
 }).catch(error => {
+  lightweightFailed = true;
+  if (model) return;
   modelState = 'error';
   document.querySelector('#model-details')!.textContent = `Model unavailable: ${error instanceof Error ? error.message : String(error)}`;
   void search();

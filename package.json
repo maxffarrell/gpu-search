@@ -29,5 +29,8 @@
   },
   "engines": {
     "node": "^24.22.1 || ^26.12.1"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0"
   }
 }
