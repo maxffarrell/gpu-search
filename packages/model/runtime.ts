@@ -4,8 +4,8 @@ import { INPUT_LIMITS, SearchInputError, normalizeKey, type Candidate } from '..
 export type ModelScore = { id: string; label: string; score: number };
 export type PreparedModelIndex = {
   readonly size: number;
-  /** Raw cosine ranking using cached candidate vectors; no relevance cutoff is implied. */
-  score(query: string): ModelScore[];
+  /** Raw cosine ranking using cached vectors. Omit the limit for the full ranking. */
+  score(query: string, limit?: number): ModelScore[];
   dispose(): void;
 };
 
@@ -26,6 +26,8 @@ export class ModelIndexDisposedError extends Error {
   constructor() { super('Prepared model index has been disposed'); this.name = 'ModelIndexDisposedError'; }
 }
 const DIMENSION = 16, ELEMENTS = 1024 * DIMENSION;
+// Insertion into a short list is cheaper than allocating and sorting all results.
+const BOUNDED_RANKING_LIMIT = 16;
 function requireAsset(condition: unknown, message: string): asserts condition {
   if (!condition) throw new ModelAssetError(message);
 }
@@ -139,26 +141,49 @@ export async function loadModel(input: unknown, payload: ArrayBuffer): Promise<M
   function prepare(candidates: readonly Candidate[], checked: boolean): PreparedModelIndex {
     const source = checked ? snapshot(candidates) : candidates;
     const size = source.length;
-    let entries: { id: string; label: string; order: number }[] = [];
+    let entries: Pick<ModelScore, 'id' | 'label'>[] = [];
     let vectors = new Float32Array(size * DIMENSION);
-    for (let order = 0; order < source.length; order++) {
-      const candidate = source[order]!;
+    for (const candidate of source) {
       const vector = compose(candidate);
       if (!valid(vector)) continue;
-      vectors.set(vector, order * DIMENSION);
-      entries.push({ id: candidate.id, label: candidate.label, order });
+      vectors.set(vector, entries.length * DIMENSION);
+      entries.push({ id: candidate.id, label: candidate.label });
     }
     let disposed = false;
-    return Object.freeze({ size, score(query: string) {
+    return Object.freeze({ size, score(query: string, limit = entries.length) {
       if (disposed) throw new ModelIndexDisposedError();
       if (checked) validateText(query, 'query', INPUT_LIMITS.query);
+      if (!Number.isSafeInteger(limit) || limit < 0) throw new SearchInputError('expected a nonnegative safe integer', 'limit');
+      if (!limit || !entries.length) return [];
       const queryVector = encode(query);
       if (!valid(queryVector)) return [];
-      return entries.map(entry => {
+
+      const bounded = limit <= BOUNDED_RANKING_LIMIT && limit < entries.length;
+      const results: ModelScore[] = [];
+      for (let i = 0; i < entries.length; i++) {
         let score = 0;
-        for (let d = 0; d < DIMENSION; d++) score = Math.fround(score + Math.fround(queryVector[d]! * vectors[entry.order * DIMENSION + d]!));
-        return { ...entry, score: Math.max(-1, Math.min(1, score)) };
-      }).sort((a, b) => b.score - a.score || a.order - b.order).map(({ id, label, score }) => ({ id, label, score }));
+        const offset = i * DIMENSION;
+        for (let d = 0; d < DIMENSION; d++) {
+          score = Math.fround(score + Math.fround(queryVector[d]! * vectors[offset + d]!));
+        }
+        score = Math.max(-1, Math.min(1, score));
+        if (!bounded) {
+          results.push({ ...entries[i]!, score });
+          continue;
+        }
+        // Visit candidates in input order and insert after equal scores.
+        // A later tie at the cutoff cannot displace an earlier result.
+        if (results.length === limit && score <= results[limit - 1]!.score) continue;
+        let position = results.length;
+        while (position > 0 && score > results[position - 1]!.score) position--;
+        results.splice(position, 0, { ...entries[i]!, score });
+        if (results.length > limit) results.pop();
+      }
+      if (!bounded) {
+        results.sort((a, b) => b.score - a.score);
+        if (results.length > limit) results.length = limit;
+      }
+      return results;
     }, dispose() { disposed = true; entries = []; vectors = new Float32Array(0); } });
   }
   return Object.freeze({ id, hash, encode, prepare(candidates: readonly Candidate[]) { return prepare(candidates, true); }, score(query: string, candidates: readonly Candidate[]) {
