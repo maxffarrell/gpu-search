@@ -137,3 +137,23 @@ test('prepared index validates bounds, preserves stable ties, and omits zero emb
   const zeros = new ArrayBuffer(payload.byteLength), zeroModel = await loadModel(await rehash(zeros), zeros);
   assert.deepEqual(zeroModel.prepare([{ id: 'z', label: 'Profile' }]).score('profile'), []);
 });
+
+test('bounded model rankings match full prefixes, including ties at the cutoff', async () => {
+  const model = await loadModel(manifest, payload);
+  const candidates = ['Invoices', ...Array<string>(22).fill('Profile'), 'Members', 'Billing']
+    .map((label, index) => ({ label, id: String(index) }));
+  const prepared = model.prepare(candidates);
+  for (const query of ['profile', 'coworkers', 'billing', ' ', ...fixtures.map(fixture => fixture.text)]) {
+    const full = prepared.score(query);
+    for (const limit of [0, 1, 5, 16, 17, candidates.length, candidates.length + 1]) {
+      assert.deepEqual(prepared.score(query, limit), full.slice(0, limit));
+    }
+  }
+  assert.deepEqual(prepared.score('profile', 5).map(result => result.id), ['1', '2', '3', '4', '5']);
+  for (const limit of [-1, 1.5, NaN, Infinity]) {
+    assert.throws(() => prepared.score('profile', limit), SearchInputError);
+  }
+  assert.throws(() => prepared.score('x'.repeat(257), 0), SearchInputError);
+  prepared.dispose();
+  assert.throws(() => prepared.score('profile', 0), ModelIndexDisposedError);
+});

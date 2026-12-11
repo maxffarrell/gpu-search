@@ -8,6 +8,7 @@ import { searchResults } from './ranking';
 type Candidate = { id: string; label: string; aliases?: readonly string[]; context?: string };
 type Index = Awaited<ReturnType<typeof createIndex>>;
 type Model = Awaited<ReturnType<typeof loadModel>>;
+const RESULT_LIMIT = 5;
 const initial: Candidate[] = [
   { id: 'profile', label: 'Profile' },
   { id: 'profiles', label: 'Profiles' },
@@ -92,13 +93,13 @@ async function search() {
   const text = query.value;
   try {
     // The lexical index validates the query before either result column is rendered.
-    const response = await index.search(text, { limit: 5 });
+    const response = await index.search(text, { limit: RESULT_LIMIT });
     if (current !== generation) return;
-    const scores = text.trim() && preparedModel ? preparedModel.score(text) : [];
-    draw('#lexical-results', searchResults(response.results, scores));
+    const scores = text.trim() && preparedModel ? preparedModel.score(text, RESULT_LIMIT) : [];
+    draw('#lexical-results', searchResults(response.results, scores, RESULT_LIMIT));
     if (!text.trim()) empty('#model-results', 'Enter a query');
     else if (preparedModel) {
-      draw('#model-results', scores.slice(0, 5).map(result => ({ id: result.id, label: result.label, detail: result.score.toFixed(3), score: result.score })));
+      draw('#model-results', scores.map(result => ({ id: result.id, label: result.label, detail: result.score.toFixed(3), score: result.score })));
     } else empty('#model-results', modelState === 'error' ? 'Model unavailable' : 'Loading model…');
     runMeta.textContent = modelState === 'ready' ? 'Model: CPU · Lexical: CPU · Queries stay on this device' : modelState === 'error' ? 'Model unavailable · Lexical: CPU' : 'Loading model · Lexical: CPU';
     document.querySelectorAll<HTMLButtonElement>('[data-query]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.query === text)));
