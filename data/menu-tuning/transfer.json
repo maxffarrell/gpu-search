@@ -1,0 +1,50 @@
+{
+  "meeting-room": {
+    "Admit participant": ["let the visitor into the call", "approve someone in the lobby", "allow a guest to enter"],
+    "Remove participant": ["throw a guest out of the meeting", "kick attendee off the call", "disconnect a visitor"],
+    "Mute participant": ["stop hearing the guest", "turn someone else's mic off"],
+    "Transfer host controls": ["let someone else run the call", "give a coworker presenter privileges"],
+    "Record meeting": ["save the call for later playback", "capture the discussion"],
+    "Leave meeting": ["disconnect myself", "exit the live call"]
+  },
+  "subscription-admin": {
+    "Pause subscription": ["temporarily stop my plan", "put membership on hold"],
+    "Resume subscription": ["restart my membership", "undo the temporary freeze"],
+    "Downgrade subscription": ["switch to a cheaper tier", "move to the basic package"],
+    "Upgrade subscription": ["get a higher tier", "switch to more features"],
+    "Cancel renewal": ["do not charge me next month", "stop automatic renewal"],
+    "Billing history": ["find past charges", "look up earlier receipts"]
+  },
+  "cloud-compute": {
+    "Stop instance": ["shut down the server for now", "turn off compute"],
+    "Start instance": ["power the machine back on", "bring compute online again"],
+    "Snapshot volume": ["save a copy of the disk", "back up storage contents"],
+    "Restore volume": ["recover the disk from backup", "bring back the earlier drive"],
+    "View instance logs": ["see why the virtual machine failed", "inspect recent system events"],
+    "Delete instance": ["permanently erase this server", "destroy the virtual machine"]
+  },
+  "photo-editor": {
+    "Crop image": ["remove the outer edges", "trim around the subject"],
+    "Rotate image": ["turn the picture ninety degrees", "fix the sideways photo"],
+    "Adjust exposure": ["make a dark shot brighter", "correct how light the image is"],
+    "Revert to original": ["get back the untouched version", "undo every adjustment"],
+    "Export JPEG": ["save as a compressed image", "create a jpg copy"],
+    "Duplicate layer": ["make a second copy of this layer", "clone the current layer"]
+  },
+  "calendar-admin": {
+    "Share calendar": ["let a colleague see my schedule", "give read access to my agenda"],
+    "Unshare calendar": ["stop a person from seeing my agenda", "take away schedule access"],
+    "Import calendar": ["bring in appointments from a file", "load an ics file"],
+    "Export calendar": ["get a copy of my events", "save my schedule as ics"],
+    "Recover events": ["bring back deleted meetings", "get an appointment from the trash"],
+    "Notification settings": ["change when reminders appear", "stop sending event pings"]
+  },
+  "inventory-console": {
+    "Receive stock": ["count new goods coming into the warehouse", "add incoming units"],
+    "Dispatch stock": ["send units out of the warehouse", "ship products to another location"],
+    "Adjust stock count": ["correct an inaccurate quantity", "fix the number on hand"],
+    "Reserve stock": ["hold units for a customer", "keep products aside for later"],
+    "Release reserve": ["make held goods available again", "undo the inventory hold"],
+    "Inventory activity": ["see past stock changes", "find out who edited quantities"]
+  }
+}
