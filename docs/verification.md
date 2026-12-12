@@ -37,3 +37,15 @@ Main demo results now use exact/fuzzy lexical results whenever present and other
 ## Weight-level typo follow-up
 
 The demo uses a 0.85 word-table scale with unchanged int8 payload size. Eight scaling values and eleven bounded retraining runs were compared before freezing the selected manifest. On 600 reserved synthetic typo cases, top-one accuracy increased from 64.33% to 67.33%; the actual TypeScript runtime confirms the same aggregate result. All seven existing release regression gates pass. The raw `profle` failure remains, so this is a partial robustness improvement. See [the complete experiment](typo-weight-experiments.md) for frozen hashes, uncertainty, source boundaries and rejected runs. No original consumed semantic holdout was reopened.
+
+## Lightweight menu ranking
+
+Run `node --import tsx bench/menu.ts` to measure the demo's displayed results, including lexical precedence and English action ranking. The benchmark uses the same 32 KiB weights as the browser. The vocabulary and ranking logic ship as JavaScript and count toward the demo download budget.
+
+| English query set | Queries | First at 6bfcf53 | First now | Top five at 6bfcf53 | Top five now |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Transfer | 74 | 38 | 58 | 70 | 70 |
+| Retention transfer | 96 | 38 | 55 | 82 | 91 |
+| Additional | 48 | 15 | 28 | 45 | 47 |
+
+These are authored regression examples with six labels per menu and one correct destination. The first two sets informed vocabulary choices. The additional examples were written before this revision and evaluated after tuning, by the same author. All three sets are now public. They do not measure abstention, large menus, multilingual queries or accuracy on user traffic. With six labels, even a random ordering includes the answer in the first five about 83% of the time.

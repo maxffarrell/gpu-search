@@ -1,0 +1,30 @@
+{
+"podcasts":{
+"Follow show":["subscribe to this podcast","keep up with new episodes"],
+"Unfollow show":["stop subscribing","drop this series from my subscriptions"],
+"Download episode":["listen on the plane","save this episode locally"],
+"Remove download":["free up disk space","erase my local copy"],
+"Mark as played":["flag this one as finished","already listened to it"],
+"Add to queue":["play this next","put it in my listening list"]},
+"code":{
+"Create branch":["start a separate line of work","new git branch"],
+"Merge branch":["combine my changes with main","integrate a feature branch"],
+"Revert commit":["undo a change","roll back my last commit"],
+"Push changes":["send my commits to the remote","upload my work"],
+"Pull changes":["fetch the latest code","sync from upstream"],
+"Compare revisions":["see what changed","show the diff"]},
+"home":{
+"Arm alarm":["activate security","turn the alarm on"],
+"Disarm alarm":["turn off the security system","disable alarm"],
+"Lock front door":["secure the entrance","lock up the house"],
+"Unlock front door":["let someone inside","open the front entrance"],
+"Raise blinds":["let more daylight in","open the shades"],
+"Lower blinds":["close the shades","block the sun"]},
+"spreadsheet":{
+"Insert row":["add a line","put a blank row above"],
+"Delete row":["get rid of this row","remove the whole line"],
+"Hide column":["make the column invisible","conceal these columns"],
+"Show column":["unhide columns","make it visible again"],
+"Sort ascending":["smallest first","order from low to high"],
+"Sort descending":["largest first","order from high to low"]}
+}

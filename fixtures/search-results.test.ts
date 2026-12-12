@@ -44,3 +44,17 @@ test('lightweight fallback distinguishes actions, uses aliases and preserves raw
   assert.deepEqual(rank('do not disable alerts', scores), original);
   assert.deepEqual(scores, original);
 });
+
+test('direct action evidence beats weaker associations and handles inflections', async () => {
+  const { prepareIntent } = await import('../apps/demo/src/intent.js');
+  const labels = ['Stop server', 'Pause server', 'Start server', 'Merge files', 'Split files'];
+  const menu = labels.map(label => ({ id: label, label }));
+  const rank = prepareIntent(menu);
+  const scores = menu.map(row => ({ ...row, score: .2 }));
+  for (const [query, expected] of [
+    ['temporarily stop the server', 'Pause server'],
+    ['bring the server online', 'Start server'],
+    ['combining files', 'Merge files'],
+    ['divided files', 'Split files'],
+  ]) assert.equal(rank(query, scores)[0]?.id, expected, query);
+});
