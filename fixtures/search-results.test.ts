@@ -58,3 +58,15 @@ test('direct action evidence beats weaker associations and handles inflections',
     ['divided files', 'Split files'],
   ]) assert.equal(rank(query, scores)[0]?.id, expected, query);
 });
+
+test('command menus resolve reversals and distinguish the operation from its object', async () => {
+  const { prepareIntent } = await import('../apps/demo/src/intent.js');
+  const labels = ['Pause job', 'Resume job', 'Merge files', 'Split files', 'Delete job'];
+  const menu = labels.map(label => ({ id: label, label }));
+  const rank = prepareIntent(menu);
+  const scores = menu.map(row => ({ ...row, score: row.id === 'Pause job' ? .8 : .2 }));
+  assert.equal(rank('undo the pause', scores)[0].id, 'Resume job');
+  assert.equal(rank('combine separate files', scores)[0].id, 'Merge files');
+  assert.equal(rank('stop the job temporarily', scores)[0].id, 'Pause job');
+  assert.deepEqual(rank('do not pause the job', scores), scores);
+});

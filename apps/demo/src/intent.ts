@@ -151,6 +151,24 @@ for (const group of [
 
 const actions = new Set('enable disable start stop pause resume create delete restore revert duplicate export import backup cancel allow deny revoke lock unlock hide share invite leave login logout publish unpublish mute unmute upgrade downgrade print reset record retry rename merge split detach attach dispatch receive reserve release trim rotate forward follow unfollow compare'.split(' '));
 const ignore = new Set('a an the my to me i how do can you for it of in on from with is please this that and want'.split(' '));
+// A leading verb helps distinguish similar commands, but topic menus
+// (e.g. account settings) should keep the model's normal influence.
+const commands = new Set([...actions, ...'edit view search save move hold report push pull open close sort queue stash sync paste build transfer apply block'.split(' ')]);
+
+const inverse = new Map<string, string>();
+for (const [a, b] of [
+  ['pause', 'resume'], ['lock', 'unlock'], ['follow', 'unfollow'],
+  ['enable', 'disable'], ['mute', 'unmute'], ['attach', 'detach'], ['share', 'revoke'],
+  ['publish', 'unpublish'], ['hold', 'release'],
+]) {
+  inverse.set(a, b);
+  inverse.set(b, a);
+}
+
+inverse.set('hide', 'view');
+inverse.set('reserve', 'release');
+inverse.set('delete', 'restore');
+
 function terms(text: string) {
   const normalized = text.normalize('NFKC').toLowerCase()
     .replace(/\b(turn|switch|log|sign|power|throw|kick|send|bring|run|let|keep) ((?:[a-z]+ ){1,4}?)(on|off|out|online|again|go|aside|see)\b/g,
@@ -181,38 +199,68 @@ function terms(text: string) {
 
 // Prepare once per menu. A token shared by every destination cannot distinguish them.
 export function prepareIntent(menu: readonly Candidate[]) {
+  const heads = new Set<string>();
   const frequency = new Map<string, number>();
   const fields = new Map<string, Set<string>[]>();
   for (const row of menu) {
     const names = [row.label, ...(row.aliases ?? [])].map(terms);
+    const head = names[0].values().next().value;
+    if (head && commands.has(head)) heads.add(head);
     for (const term of new Set(names.flatMap(name => [...name]))) {
       frequency.set(term, (frequency.get(term) ?? 0) + 1);
     }
     fields.set(row.id, names);
   }
   const count = menu.length;
+  // Require several distinct leading actions. Repeated category prefixes
+  // such as "Search ..." in a settings menu should not count as commands.
+  const commandMenu = heads.size >= 3 && heads.size >= count / 2;
   return (query: string, scores: readonly ModelScore[]) => {
     const wanted = terms(query);
     // A negated verb is unreliable evidence for promoting that same action.
     if (/\b(?:not|never|without|don['’]t)\b/i.test(query)) return scores;
+    // Resolve explicit reversals only when that action exists in this menu.
+    const first = wanted.values().next().value;
+    if (commandMenu && (first === 'revert' || first === 'stop')) {
+      for (const term of wanted) {
+        const opposite = inverse.get(term);
+        if (opposite && heads.has(opposite) && (first === 'revert' || term === 'follow' || term === 'share')) {
+          wanted.delete(first);
+          wanted.delete(term);
+          wanted.add(opposite);
+          break;
+        }
+      }
+    }
     const weights = new Map<string, number>();
+    // Generic lead-ins don't identify the requested operation on their own.
+    let lead = commandMenu && !/^(?:make|fix|change|show|find|get|see)\b/i.test(query.trim());
     for (const term of wanted) {
-      if (frequency.has(term)) weights.set(term, 1);
+      const boost = lead ? 2 : 1;
+      lead = false;
+      if (frequency.has(term)) weights.set(term, boost);
       for (const other of related.get(term) ?? []) {
-        if (frequency.has(other) && !weights.has(other)) weights.set(other, .55);
+        if (frequency.has(other) && !weights.has(other)) weights.set(other, commandMenu ? .4 * boost : .55);
       }
     }
     if (!weights.size) return scores;
+    // In command menus prioritize matching the leading action on both sides.
+    // Keep the original cosine available for tie breaking and raw inspection.
+    const matchedCommand = [...weights.keys()].some(term => heads.has(term));
+    const strength = commandMenu ? (matchedCommand ? 3 : 1.5) : 1;
     const ranked = scores.map(row => {
       let best = 0;
       for (const field of fields.get(row.id) ?? []) {
         let evidence = 0;
+        let head = true;
         for (const term of field) {
-          evidence += (weights.get(term) ?? 0) * (actions.has(term) ? 1.5 : 1) * (1 - frequency.get(term)! / count);
+          const importance = commandMenu ? (head ? 2 : 1) : (actions.has(term) ? 1.5 : 1);
+          head = false;
+          evidence += (weights.get(term) ?? 0) * importance * (1 - frequency.get(term)! / count);
         }
         best = Math.max(best, evidence / Math.sqrt(field.size || 1));
       }
-      return { row, value: row.score + best };
+      return { row, value: row.score + strength * best };
     });
     return ranked.sort((a, b) => b.value - a.value).map(item => item.row);
   };

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T22:43:40.144Z",
+  "generatedAt": "2026-12-12T23:09:28.999Z",
   "browser": "159.0.8154.6",
   "modelId": "navigation-align0p5-seed29-word085",
   "modelSha256": "fcb4be56a9a8ddb82e02de9ae31f0822e2e211b4dc65e61cc24dc285620dd6a2",
   "manifestSha256": "019b113275824658b6ac18aa40afb7a28187ce5855620f5be393bdeda2e24388",
   "assets": [
-    "http://127.0.0.1:4180/assets/manifest-Chi-7Xgg.json",
     "http://127.0.0.1:4180/assets/weights-DzGJHMjn.bin",
+    "http://127.0.0.1:4180/assets/manifest-Chi-7Xgg.json",
     "http://127.0.0.1:4180/assets/manifest-Chi-7Xgg.json",
     "http://127.0.0.1:4180/assets/weights-DzGJHMjn.bin",
     "http://127.0.0.1:4180/assets/potion-weights-D2J1y8oG.bin",
