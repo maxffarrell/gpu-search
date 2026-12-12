@@ -1,0 +1,98 @@
+{
+  "workspace-access": {
+    "Invite members": ["add a teammate", "ask someone to join", "onboard another coworker", "give a new starter access"],
+    "Remove members": ["kick a teammate out", "take someone off the team", "offboard an employee", "delete a workspace seat"],
+    "Suspend access": ["stop someone signing in temporarily", "lock out an account", "put access on hold", "block a contractor for now"],
+    "Restore access": ["let someone log in again", "unlock the account", "undo temporary block", "reinstate a suspended user"],
+    "Audit log": ["see who made changes", "find past admin actions", "trace permission edits", "account activity history"],
+    "Permission roles": ["what can editors do", "access levels", "manage user privileges", "set read and write rights"]
+  },
+  "account-settings": {
+    "Personal details": ["change my biography", "edit my name", "change my picture", "update account identity"],
+    "Profile visibility": ["hide my profile from others", "control what people see", "who can find me", "make myself private"],
+    "Export personal data": ["download my information", "get an archive of my data", "copy everything you store", "privacy data request"],
+    "Close account": ["leave permanently", "erase my login", "delete my account", "cancel membership forever"],
+    "Email subscriptions": ["unsubscribe from updates", "stop promotional messages", "newsletter opt out", "manage marketing preferences"],
+    "Update password": ["change login secret", "replace my passphrase", "pick a new password", "old password leaked"]
+  },
+  "customer-orders": {
+    "Track shipment": ["locate the parcel", "delivery status", "when will it arrive", "parcel still in transit"],
+    "Return an item": ["send my purchase back", "post it back to the shop", "start a return", "return unwanted product"],
+    "Request refund": ["get my money back", "reimburse the charge", "ask for repayment", "refund a payment"],
+    "Change delivery details": ["send it somewhere else", "wrong mailing address", "reroute my order", "update the destination"],
+    "Download invoices": ["get a receipt", "proof of purchase", "find billing statements", "export my tax invoice"],
+    "Cancel order": ["stop the purchase", "undo my order", "do not send it", "cancel before dispatch"]
+  },
+  "integration-tools": {
+    "Webhook deliveries": ["inspect event delivery failures", "endpoint did not receive notification", "why callbacks failed", "outbound request history"],
+    "Rotate credentials": ["swap the existing access token", "replace compromised api secret", "generate a fresh key before retiring the old one", "renew authentication credentials"],
+    "Revoke credentials": ["cancel an old access token", "disable a leaked key", "deny service access immediately", "invalidate secret"],
+    "Create credentials": ["add another access token", "issue a new integration key", "generate service authentication", "make a new api secret"],
+    "API usage": ["count recent requests", "how much quota remains", "measure calls to the service", "rate limit consumed"],
+    "Configure endpoint": ["change callback destination", "pick a notification url", "edit where events go", "replace webhook address"]
+  },
+  "editor-commands": {
+    "Go to line": ["jump to a row number", "move cursor to specific line", "navigate by line number", "skip to row 43"],
+    "Find references": ["locate usages of this symbol", "who calls this method", "find places using the variable", "where is this used"],
+    "Rename symbol": ["refactor the name everywhere", "change all usages of a variable", "rename identifier and callers", "change method name globally"],
+    "Go to definition": ["jump to declaration", "where is this implemented", "open source of this symbol", "find the original declaration"],
+    "Find in files": ["search text across project", "grep whole workspace", "look through all files", "search for a word in the repository"],
+    "Replace in files": ["change matching text throughout project", "substitute across the workspace", "bulk text replacement", "update words across files"]
+  },
+  "accessible-display": {
+    "Text size": ["increase font", "make words easier to read", "use larger type", "grow the lettering"],
+    "Closed captions": ["display dialogue as text", "turn on subtitles", "read what they say", "transcribe speech on screen"],
+    "Reduce motion": ["disable visual movement", "stop transition effects", "less screen animation", "turn off moving effects"],
+    "High contrast": ["stronger separation between colors", "make colors easier to distinguish", "improve foreground visibility", "increase color contrast"],
+    "Screen reader": ["hear controls spoken aloud", "read the screen out loud", "navigate by spoken announcements", "enable narration"],
+    "Caption appearance": ["change subtitle colors", "edit the style of captions", "choose caption font", "give subtitles a background"]
+  },
+  "connectivity": {
+    "Personal hotspot": ["tether another device", "let a tablet use mobile internet", "share cellular connection", "phone as wifi router"],
+    "Metered connection": ["limit network bandwidth usage", "consume less internet data", "avoid big background downloads", "treat this connection as capped"],
+    "Wireless networks": ["connect to wifi", "select a wireless access point", "find nearby routers", "join wireless internet"],
+    "Forget network": ["remove a saved connection", "stop remembering this wifi", "clear wireless credentials", "delete a remembered access point"],
+    "Airplane mode": ["turn off all radios", "disable wireless for the flight", "go offline on the plane", "stop network transmissions"],
+    "Private DNS": ["change resolver address", "choose name server", "secure domain lookup", "use encrypted dns"]
+  },
+  "documents-and-files": {
+    "Version history": ["bring back an earlier revision", "undo old changes", "see previous saves", "recover the original document"],
+    "Share view-only link": ["let someone see but not write", "send an uneditable link", "give read access without editing", "publish a read only copy"],
+    "Share editable link": ["let a collaborator make changes", "give write access by link", "allow editing for people with the url", "send a link collaborators can modify"],
+    "Restore deleted file": ["retrieve something from the recycle bin", "undelete a document", "recover a discarded file", "bring a trashed item back"],
+    "Move to trash": ["discard this file", "send unwanted item to the bin", "delete a document", "remove this from my files"],
+    "Activity history": ["who edited this recently", "look up document events", "find the last collaborator to change it", "see edits by person"]
+  },
+  "payment-operations": {
+    "Suspend transfers": ["temporarily stop disbursements", "freeze outgoing money", "halt the next remittance", "hold future payouts"],
+    "Resume transfers": ["allow outgoing payments again", "restart disbursements", "lift payment freeze", "start payouts after a pause"],
+    "Reverse transaction": ["undo a settled payment", "pull back completed transfer", "reverse money already sent", "return a processed transaction"],
+    "Review queue": ["approve pending exceptions", "look at payments flagged by staff", "inspect items awaiting a decision", "process human checks"],
+    "Reconcile transactions": ["match transfers to the ledger", "balance against bank entries", "account for statement discrepancies", "verify completed items in books"],
+    "Transfer schedule": ["choose payment frequency", "change the payout day", "set when money goes out", "adjust upcoming disbursement times"]
+  },
+  "support-portal": {
+    "Service status": ["is the platform down", "check ongoing incidents", "is anything broken right now", "see current outages"],
+    "Contact an agent": ["speak to a person", "get live human support", "escalate past the bot", "chat with staff"],
+    "Update ticket": ["attach a picture to my problem", "add more information to a case", "submit evidence to existing request", "reply to an open issue"],
+    "Open ticket": ["report a new problem", "start a support request", "file another issue", "ask for technical help"],
+    "Close ticket": ["mark my issue resolved", "stop work on this request", "finish an open case", "tell support it is fixed"],
+    "Reopen ticket": ["problem came back", "continue a resolved issue", "reactivate an old request", "need help on a closed case"]
+  },
+  "notification-controls": {
+    "Mute notifications": ["stop alerts for a while", "silence popups", "go quiet", "suppress new messages"],
+    "Unmute notifications": ["let alerts come through again", "reenable pings", "turn off quiet mode", "start receiving notifications again"],
+    "Email digest": ["weekly roundup", "get an inbox summary", "batch alerts into one message", "summarize activity by mail"],
+    "Push alerts": ["show messages on my phone", "send mobile popups", "device notifications", "get pings on lock screen"],
+    "Mention preferences": ["notify me only when tagged", "limit alerts to messages about me", "ping me for my name", "manage direct mentions"],
+    "Alert history": ["see dismissed notifications", "find previous pings", "look back at closed alerts", "list past notification events"]
+  },
+  "project-archives": {
+    "Archived conversations": ["find stored chats", "where are past messages", "read inactive conversations", "look up closed message threads"],
+    "Archived people": ["find inactive team profiles", "former staff records", "hidden members list", "look up past employees"],
+    "Archived projects": ["find retired workspaces", "look up an old project", "browse completed initiatives", "see inactive projects"],
+    "Restore project": ["bring a retired workspace back", "make a project active again", "unarchive an initiative", "return this project to the active list"],
+    "Archive project": ["retire an initiative", "hide finished work without deleting", "mark project inactive", "store a completed workspace"],
+    "Delete project": ["permanently erase a workspace", "remove a project forever", "destroy a finished initiative", "wipe this project and its data"]
+  }
+}

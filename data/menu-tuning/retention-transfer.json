@@ -1,0 +1,66 @@
+{
+  "localization-studio": {
+    "Approve translation": ["sign off on the localized copy", "mark translated string ready"],
+    "Reject translation": ["send the translated wording back", "decline the suggested wording"],
+    "Lock source string": ["prevent edits to the original text", "make the source copy read only"],
+    "Unlock source string": ["allow changes to the original text again", "make protected source copy editable"],
+    "Import glossary": ["bring in a terminology list", "load a dictionary from csv"],
+    "Export translation memory": ["download past translated segments", "save previously localized sentences"]
+  },
+  "shipping-warehouse": {
+    "Print packing slip": ["create a paper list of box contents", "print what is inside the parcel"],
+    "Hold parcel": ["keep the box at the depot for now", "temporarily stop this parcel leaving"],
+    "Release parcel": ["let a held box go out", "send the stopped parcel onward"],
+    "Merge consignments": ["combine separate shipments into one", "put these orders in the same delivery"],
+    "Split consignment": ["separate one shipment into multiple packages", "send these boxes individually"],
+    "Report damaged stock": ["flag goods that arrived broken", "record a crushed box as an incident"]
+  },
+  "build-pipeline": {
+    "Retry failed steps": ["run the broken stages again", "repeat only jobs that errored"],
+    "Cancel workflow": ["abort the pipeline currently running", "stop this execution before it finishes"],
+    "Promote artifact": ["move built output into the next environment", "make verified build available to production"],
+    "Rollback release": ["put the earlier build back in production", "undo the most recent deployment"],
+    "Download build logs": ["get the text output of previous jobs", "save pipeline logs to a file"],
+    "Clear build cache": ["force the next run to rebuild everything", "remove saved intermediate outputs"]
+  },
+  "identity-console": {
+    "Enroll authenticator": ["add another device for mfa", "register a phone for verification"],
+    "Remove authenticator": ["forget a lost verification device", "drop old phone from two factor login"],
+    "End active sessions": ["log the account out everywhere", "force all devices to sign in again"],
+    "Generate recovery codes": ["create backup login codes", "get emergency access numbers"],
+    "Require password reset": ["make the user choose another passphrase", "force a password change on next login"],
+    "View sign-in activity": ["find past logins", "check which devices recently authenticated"]
+  },
+  "video-editor": {
+    "Split clip": ["cut the footage into two parts", "divide the video at the playhead"],
+    "Trim clip": ["shorten the beginning", "remove a few seconds at the edge"],
+    "Detach audio": ["separate the soundtrack from the video", "move sound to its own track"],
+    "Mute timeline track": ["silence this lane", "turn off sound for this track"],
+    "Add caption track": ["show subtitles on the video", "put dialogue text over the footage"],
+    "Render preview": ["generate a temporary playback copy", "process this timeline to see how it looks"]
+  },
+  "mail-routing": {
+    "Add forwarding address": ["send copies of new mail elsewhere", "redirect messages to a second inbox"],
+    "Disable forwarding": ["stop copies going to another mailbox", "turn off redirecting incoming mail"],
+    "Create mail filter": ["make a rule for incoming messages", "automatically sort matching emails"],
+    "Block sender": ["stop mail from this person", "reject future messages from an address"],
+    "Allow sender": ["accept mail from a trusted address", "let messages from this domain through"],
+    "Recover quarantined message": ["release an email held as spam", "get a blocked message out of quarantine"]
+  },
+  "branch-maintenance": {
+    "Rename branch": ["give this line of work a different name", "change what the current branch is called"],
+    "Delete remote branch": ["remove the branch from the shared server", "erase the upstream copy of a branch"],
+    "Prune remote references": ["forget references to branches gone upstream", "clear stale remote tracking pointers"],
+    "Restore working tree": ["discard local edits", "revert files to the checked out version"],
+    "Stash changes": ["put unfinished edits aside", "save dirty work without committing"],
+    "Apply stash": ["bring back the edits i set aside", "restore saved uncommitted changes"]
+  },
+  "music-library": {
+    "Remove from playlist": ["take this track off the list", "drop a song from this collection"],
+    "Delete local download": ["free disk space for this track", "erase the offline copy"],
+    "Match track metadata": ["identify this recording and fill in tags", "look up artist and album information"],
+    "Queue next": ["play this song immediately after the current one", "put a tune at the front of upcoming playback"],
+    "Normalize playback volume": ["make loud and quiet songs sound equally loud", "reduce differences in track volume"],
+    "Download for offline use": ["save tracks to listen without internet", "keep a local playable copy"]
+  }
+}
