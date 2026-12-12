@@ -42,7 +42,7 @@ try {
     }, { expected });
     samples.push({ query, expected });
   }
-  for (const [query, id] of [['profle', 'profile'], ['profile', 'profile'], ['api k', 'api-keys']]) {
+  for (const [query, id] of [['profle', 'profile'], ['profile', 'profile'], ['api k', 'api-keys'], ['show my receipts', 'invoices'], ['developer credentials', 'api-keys'], ['turn off alerts', 'notifications'], ['my information', 'profile'], ['coworkers', 'members']]) {
     await page.locator('#query').fill(query);
     await page.waitForFunction(id => document.querySelector('#lexical-results li')?.getAttribute('data-id') === id, id);
   }

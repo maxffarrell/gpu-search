@@ -26,3 +26,21 @@ test('unmatched queries expose real suggestions explicitly and empty vectors ret
   assert.deepEqual(searchResults([], []), []);
   assert.deepEqual(searchResults([], suggestions, 0), []);
 });
+
+test('lightweight fallback distinguishes actions, uses aliases and preserves raw scores', async () => {
+  const { prepareIntent } = await import('../apps/demo/src/intent.js');
+  const menu = [
+    { id: 'on', label: 'Enable alerts' },
+    { id: 'off', label: 'Disable alerts' },
+    { id: 'docs', label: 'Documents', aliases: ['Invoices', 'Invoices'] },
+  ];
+  const rank = prepareIntent(menu);
+  const scores = menu.map(({ id, label }, i) => ({ id, label, score: .5 - i * .1 }));
+  const original = structuredClone(scores);
+  assert.equal(rank('turn notifications off', scores)[0].id, 'off');
+  assert.equal(rank('switch on reminders', scores)[0].id, 'on');
+  assert.equal(rank('show my receipts', scores)[0].id, 'docs');
+  assert.deepEqual(rank('unrelated', scores), original);
+  assert.deepEqual(rank('do not disable alerts', scores), original);
+  assert.deepEqual(scores, original);
+});
