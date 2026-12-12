@@ -42,10 +42,13 @@ The demo uses a 0.85 word-table scale with unchanged int8 payload size. Eight sc
 
 Run `node --import tsx bench/menu.ts` to measure the demo's displayed results, including lexical precedence and English action ranking. The benchmark uses the same 32 KiB weights as the browser. The vocabulary and ranking logic ship as JavaScript and count toward the demo download budget.
 
-| English query set | Queries | First at 549fe77 | First now | Top five at 549fe77 | Top five now |
+| English query set | Queries | First at 4972740 | First now | Top five at 4972740 | Top five now |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Transfer | 74 | 58 | 64 | 70 | 72 |
-| Retention transfer | 96 | 55 | 61 | 91 | 92 |
-| Additional | 48 | 28 | 32 | 47 | 47 |
+| Transfer | 74 | 64 | 68 | 72 | 73 |
+| Retention transfer | 96 | 61 | 74 | 92 | 92 |
+| Additional | 48 | 32 | 37 | 47 | 47 |
+| Combined menu | 218 | 92 | 101 | 149 | 172 |
 
-These are authored regression examples with six labels per menu and one correct destination. All three sets informed the command ranking revision. Treat these as regression scores. The demo boosts leading actions when at least three distinct commands begin labels and the number of distinct commands covers at least half the menu. They do not measure abstention, large menus, multilingual queries or accuracy on user traffic. With six labels, even a random ordering includes the answer in the first five about 83% of the time.
+The first three sets contain six labels per menu. All informed tuning, so treat them as regression tests. With six labels, even a random ordering includes the answer in the first five about 83% of the time.
+
+The combined test replays those same 218 queries against all 108 labels at once. It keeps the original target even when other menus might introduce valid alternatives. These tests do not measure abstention, multilingual queries or accuracy on user traffic.

@@ -16,23 +16,23 @@ for (const group of [
   'pause|suspend|freeze|put on hold|on hold|temporary stop|temporarily stop',
   'resume|unpause|reactivate|unfreeze|restart|unhold|continue',
   'create|add|new|make|generate|insert|append|install|enroll|register',
-  'delete|remove|erase|discard|destroy|get rid of|trash|kick out|throw out|drop|forget|clear|wipe|purge|uninstall|unregister',
+  'delete|remove|erase|discard|destroy|get rid of|trash|kick out|throw out|take off|prune|drop|forget|clear|wipe|purge|uninstall|unregister',
   'restore|recover|bring back|reinstate|undelete',
   'revert|undo|roll back|rollback|reverse|back out',
   'duplicate|clone|copy',
   'save|store|keep',
-  'export|download|get a copy|save as|save locally|offline',
+  'export|download|get a copy|save as|save locally|offline|make offline',
   'import|upload|load|bring in',
   'backup|back up|snapshot',
   'cancel|terminate',
-  'allow|approve|sign off on|accept|admit|permit|grant|let through',
-  'deny|reject|decline|refuse|ban|prevent',
+  'allow|approve|authorize|sign off on|accept|admit|permit|grant|let through',
+  'deny|reject|send back|decline|refuse|ban|prevent',
   'revoke|unshare|withdraw|take away',
   'edit|change|modify|adjust|fix|correct|revision|update',
   'view|show|unhide|visible|see|display',
   'search|find|locate|look up',
   'lock|protect|restrict|secure|read only|prevent edit',
-  'unlock|unprotect|editable|allow edit',
+  'unlock|unprotect|editable|allow edit|allow change',
   'hide|conceal|invisible',
   'share|give access|let see|read access|grant access',
   'invite|onboard',
@@ -86,8 +86,8 @@ for (const group of [
   'dispatch|ship|send out',
   'receive|incoming|receive delivery',
   'stock|inventory|goods|unit|product',
-  'reserve|set aside|keep aside|book',
-  'release|free|let go',
+  'reserve|keep aside|book',
+  'release|free|let go|make available',
   'report|flag|incident',
   'damage|broken|crushed|damaged',
   'fail|failure|error|failed|errored',
@@ -104,26 +104,33 @@ for (const group of [
   'track|song|tune',
   'caption|subtitle|transcript',
   'preview|sample|demo',
-  'forward|redirect|reroute',
+  'forward|forwarding|redirect|reroute',
   'rule|filter',
   'quarantine|spam|junk',
   'host|presenter|organizer',
   'compare|diff|difference',
   'push|send',
   'pull|fetch',
-  'ascending|smallest|lowest|increasing',
-  'descending|largest|highest|decreasing',
+  'ascending|low to high|a to z|smallest|lowest|increasing',
+  'descending|high to low|z to a|largest|highest|decreasing',
   'open|expand|unfold',
   'close|collapse|fold',
   'sort|arrange|reorder',
   'follow|subscribe',
   'unfollow|unsubscribe',
-  'queue|upcoming|play next',
-  'stash|shelve',
+  'queue|enqueue|upcoming|play next',
+  'stash|shelve|set aside',
   'tag|metadata',
   'sync|synchronize|synchronise',
   'paste|clipboard',
-  'hold|held',
+  'normalize|equalize|balance|equally',
+  'finished|done|completed',
+  'listen|listened|played',
+  'raise|lift',
+  'lower|drop down',
+  'blind|shade',
+  'require|force',
+  'hold|held|on standby',
 ]) {
   const terms = group.split('|').map(term => term.split(' ').map(singular).join(' '));
   for (const term of terms) concepts.set(term, terms[0]);
@@ -149,11 +156,28 @@ for (const group of [
   }
 }
 
+// Directional hints are weaker than synonyms. A request for a paper copy
+// can point to printing, but 'print' should not retrieve every paper document.
+const hints = new Map<string, string[]>();
+for (const group of [
+  'paper print', 'backup recovery', 'temporary preview', 'production publish',
+  'fetch export', 'basic downgrade', 'give transfer',
+  'finished played', 'next queue', 'copy forward', 'stash reserve', 'reserve stash',
+  'format export', 'access permission', 'together merge', 'outgoing dispatch',
+  'restore apply', 'equal normalize', 'attach upload', 'dialogue caption',
+  'keep hold', 'onward release', 'sort filter',
+  'version history', 'previously history', 'feature upgrade', 'ready approve',
+  'myself leave', 'online start',
+]) {
+  const [source, target] = group.split(' ').map(term => concepts.get(term) ?? term);
+  if (source !== target) hints.set(source, [...(hints.get(source) ?? []), target]);
+}
+
 const actions = new Set('enable disable start stop pause resume create delete restore revert duplicate export import backup cancel allow deny revoke lock unlock hide share invite leave login logout publish unpublish mute unmute upgrade downgrade print reset record retry rename merge split detach attach dispatch receive reserve release trim rotate forward follow unfollow compare'.split(' '));
 const ignore = new Set('a an the my to me i how do can you for it of in on from with is please this that and want'.split(' '));
 // A leading verb helps distinguish similar commands, but topic menus
 // (e.g. account settings) should keep the model's normal influence.
-const commands = new Set([...actions, ...'edit view search save move hold report push pull open close sort queue stash sync paste build transfer apply block'.split(' ')]);
+const commands = new Set([...actions, ...'edit view search save move hold report push pull open close sort queue stash sync paste build transfer apply block mark render normalize require'.split(' ')]);
 
 const inverse = new Map<string, string>();
 for (const [a, b] of [
@@ -171,9 +195,9 @@ inverse.set('delete', 'restore');
 
 function terms(text: string) {
   const normalized = text.normalize('NFKC').toLowerCase()
-    .replace(/\b(turn|switch|log|sign|power|throw|kick|send|bring|run|let|keep) ((?:[a-z]+ ){1,4}?)(on|off|out|online|again|go|aside|see)\b/g,
-      (phrase, verb, object, particle) => concepts.has(verb + ' ' + particle) ? verb + ' ' + particle + ' ' + object : phrase)
-    .replace(/\blet ((?:[a-z]+ ){1,5})through\b/g, 'let through $1');
+    // Rejoin a split phrasal verb only if the dictionary recognizes it.
+    .replace(/\b(turn|switch|log|sign|power|throw|kick|send|bring|run|let|keep|play|take|make) ((?:[a-z]+ ){1,5}?)(on|off|out|online|again|go|aside|see|next|back|away|through|available|offline)\b/g,
+      (phrase, verb, object, particle) => concepts.has(verb + ' ' + particle) ? verb + ' ' + particle + ' ' + object : phrase);
   const words = (normalized.match(/[\p{L}\p{N}]+/gu) ?? [])
     .map(word => {
       const base = singular(word);
@@ -200,14 +224,14 @@ function terms(text: string) {
 // Prepare once per menu. A token shared by every destination cannot distinguish them.
 export function prepareIntent(menu: readonly Candidate[]) {
   const heads = new Set<string>();
-  const frequency = new Map<string, number>();
+  const specificity = new Map<string, number>();
   const fields = new Map<string, Set<string>[]>();
   for (const row of menu) {
     const names = [row.label, ...(row.aliases ?? [])].map(terms);
     const head = names[0].values().next().value;
     if (head && commands.has(head)) heads.add(head);
     for (const term of new Set(names.flatMap(name => [...name]))) {
-      frequency.set(term, (frequency.get(term) ?? 0) + 1);
+      specificity.set(term, (specificity.get(term) ?? 0) + 1);
     }
     fields.set(row.id, names);
   }
@@ -215,6 +239,12 @@ export function prepareIntent(menu: readonly Candidate[]) {
   // Require several distinct leading actions. Repeated category prefixes
   // such as "Search ..." in a settings menu should not count as commands.
   const commandMenu = heads.size >= 3 && heads.size >= count / 2;
+  // Compute specificity once per menu. An object repeated across several
+  // commands gives less information than a distinguishing action or object.
+  for (const [term, occurrences] of specificity) {
+    const rarity = 1 - occurrences / count;
+    specificity.set(term, commandMenu ? rarity / Math.sqrt(occurrences) : rarity);
+  }
   return (query: string, scores: readonly ModelScore[]) => {
     const wanted = terms(query);
     // A negated verb is unreliable evidence for promoting that same action.
@@ -232,15 +262,29 @@ export function prepareIntent(menu: readonly Candidate[]) {
         }
       }
     }
+    // When both states occur, a result adjective after "make" describes
+    // the goal. Avoid treating the old state as an additional request.
+    if (commandMenu && /^make\b/i.test(query.trim())) {
+      const goal = [...wanted].at(-1);
+      const old = goal && inverse.get(goal);
+      if (old && goal && heads.has(goal)) wanted.delete(old);
+    }
     const weights = new Map<string, number>();
     // Generic lead-ins don't identify the requested operation on their own.
     let lead = commandMenu && !/^(?:make|fix|change|show|find|get|see)\b/i.test(query.trim());
     for (const term of wanted) {
       const boost = lead ? 2 : 1;
       lead = false;
-      if (frequency.has(term)) weights.set(term, boost);
+      if (specificity.has(term)) weights.set(term, boost);
       for (const other of related.get(term) ?? []) {
-        if (frequency.has(other) && !weights.has(other)) weights.set(other, commandMenu ? .4 * boost : .55);
+        if (specificity.has(other) && !weights.has(other)) weights.set(other, commandMenu ? .4 * boost : .55);
+      }
+    }
+    if (commandMenu) {
+      for (const term of wanted) {
+        for (const target of hints.get(term) ?? []) {
+          if (specificity.has(target) && !weights.has(target)) weights.set(target, .65);
+        }
       }
     }
     if (!weights.size) return scores;
@@ -256,7 +300,7 @@ export function prepareIntent(menu: readonly Candidate[]) {
         for (const term of field) {
           const importance = commandMenu ? (head ? 2 : 1) : (actions.has(term) ? 1.5 : 1);
           head = false;
-          evidence += (weights.get(term) ?? 0) * importance * (1 - frequency.get(term)! / count);
+          evidence += (weights.get(term) ?? 0) * importance * specificity.get(term)!;
         }
         best = Math.max(best, evidence / Math.sqrt(field.size || 1));
       }

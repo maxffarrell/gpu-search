@@ -70,3 +70,15 @@ test('command menus resolve reversals and distinguish the operation from its obj
   assert.equal(rank('stop the job temporarily', scores)[0].id, 'Pause job');
   assert.deepEqual(rank('do not pause the job', scores), scores);
 });
+
+test('command ranking handles split phrases, sort direction and changes of state', async () => {
+  const { prepareIntent } = await import('../apps/demo/src/intent.js');
+  const labels = ['Sort ascending', 'Sort descending', 'Lock field', 'Unlock field', 'Play now', 'Add to queue'];
+  const menu = labels.map(label => ({ id: label, label }));
+  const rank = prepareIntent(menu);
+  const scores = menu.map(row => ({ ...row, score: .2 }));
+  assert.equal(rank('order high to low', scores)[0].id, 'Sort descending');
+  assert.equal(rank('order low to high', scores)[0].id, 'Sort ascending');
+  assert.equal(rank('make the protected field editable', scores)[0].id, 'Unlock field');
+  assert.equal(rank('play this album next', scores)[0].id, 'Add to queue');
+});

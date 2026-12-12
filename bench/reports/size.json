@@ -19,7 +19,7 @@
       "brotli": 1886039
     }
   ],
-  "generatedAt": "2026-12-12T23:09:25.502Z",
+  "generatedAt": "2026-12-12T23:34:30.334Z",
   "node": "v26.15.0",
   "esbuild": "0.28.2",
   "compression": "Node zlib; gzip level9; Brotli quality11 window22; each served resource separately",
@@ -39,16 +39,16 @@
   ],
   "demo": [
     {
-      "resource": "apps/demo/dist/assets/index-BiMEc3qf.js",
-      "raw": 29642,
-      "gzip": 11862,
-      "brotli": 10463
-    },
-    {
       "resource": "apps/demo/dist/assets/index-BvJcuEKn.css",
       "raw": 5407,
       "gzip": 1689,
       "brotli": 1399
+    },
+    {
+      "resource": "apps/demo/dist/assets/index-aUA4ZzLF.js",
+      "raw": 30723,
+      "gzip": 12296,
+      "brotli": 10831
     },
     {
       "resource": "apps/demo/dist/assets/manifest-Chi-7Xgg.json",
@@ -71,8 +71,8 @@
     {
       "resource": "apps/demo/dist/index.html",
       "raw": 711,
-      "gzip": 422,
-      "brotli": 267
+      "gzip": 424,
+      "brotli": 266
     },
     {
       "resource": "apps/demo/dist/licenses/potion-model2vec.txt",
@@ -82,9 +82,9 @@
     }
   ],
   "demoTotals": {
-    "raw": 71024,
-    "gzip": 43463,
-    "brotli": 41197
+    "raw": 72105,
+    "gzip": 43899,
+    "brotli": 41564
   },
   "semantic": "Demo ships experimental pooled16 CPU inference, manifest and int8 weights; core library remains lexical by default. No validated cutoff.",
   "webgpu": "Not shipped: semantic feasibility precedes GPU optimization",
