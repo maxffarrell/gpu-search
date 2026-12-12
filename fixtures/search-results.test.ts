@@ -82,3 +82,13 @@ test('command ranking handles split phrases, sort direction and changes of state
   assert.equal(rank('make the protected field editable', scores)[0].id, 'Unlock field');
   assert.equal(rank('play this album next', scores)[0].id, 'Add to queue');
 });
+
+test('matching the action and object together beats an isolated synonym', async () => {
+  const { prepareIntent } = await import('../apps/demo/src/intent.js');
+  const menu = ['Restore volume', 'Snapshot volume', 'Delete volume', 'Restore project', 'Restore account', 'Create backup']
+    .map(label => ({ id: label, label }));
+  const rank = prepareIntent(menu);
+  const scores = menu.map(row => ({ ...row, score: row.id === 'Snapshot volume' ? .9 : 0 }));
+  assert.equal(rank('recover the disk from backup', scores)[0].id, 'Restore volume');
+  assert.equal(rank('recover my account', scores)[0].id, 'Restore account');
+});

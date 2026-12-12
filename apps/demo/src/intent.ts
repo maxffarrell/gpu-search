@@ -271,10 +271,10 @@ export function prepareIntent(menu: readonly Candidate[]) {
     }
     const weights = new Map<string, number>();
     // Generic lead-ins don't identify the requested operation on their own.
-    let lead = commandMenu && !/^(?:make|fix|change|show|find|get|see)\b/i.test(query.trim());
+    const leading = wanted.values().next().value;
+    const boostLead = commandMenu && !/^(?:make|fix|change|show|find|get|see)\b/i.test(query.trim());
     for (const term of wanted) {
-      const boost = lead ? 2 : 1;
-      lead = false;
+      const boost = boostLead && term === leading ? 2 : 1;
       if (specificity.has(term)) weights.set(term, boost);
       for (const other of related.get(term) ?? []) {
         if (specificity.has(other) && !weights.has(other)) weights.set(other, commandMenu ? .4 * boost : .55);
@@ -292,13 +292,19 @@ export function prepareIntent(menu: readonly Candidate[]) {
     // Keep the original cosine available for tie breaking and raw inspection.
     const matchedCommand = [...weights.keys()].some(term => heads.has(term));
     const strength = commandMenu ? (matchedCommand ? 3 : 1.5) : 1;
+    // A matched object distinguishes commands that share the same verb.
+    // Count direct matches within a single label or alias, never across fields.
+    const action = commandMenu && leading && heads.has(leading) ? leading : undefined;
     const ranked = scores.map(row => {
       let best = 0;
       for (const field of fields.get(row.id) ?? []) {
         let evidence = 0;
         let head = true;
+        let sameAction = false;
         for (const term of field) {
           const importance = commandMenu ? (head ? 2 : 1) : (actions.has(term) ? 1.5 : 1);
+          if (head) sameAction = term === action;
+          else if (sameAction && wanted.has(term) && specificity.get(term)) evidence += boostLead ? 1 : .75;
           head = false;
           evidence += (weights.get(term) ?? 0) * importance * specificity.get(term)!;
         }

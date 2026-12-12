@@ -42,13 +42,21 @@ The demo uses a 0.85 word-table scale with unchanged int8 payload size. Eight sc
 
 Run `node --import tsx bench/menu.ts` to measure the demo's displayed results, including lexical precedence and English action ranking. The benchmark uses the same 32 KiB weights as the browser. The vocabulary and ranking logic ship as JavaScript and count toward the demo download budget.
 
-| English query set | Queries | First at 4972740 | First now | Top five at 4972740 | Top five now |
+The benchmark compares each query with the displayed rank recorded at `d4f68b9` in `bench/menu-baseline.json`. It reports gains and losses separately for first place and the top five, and prints each lost hit. A hash covers labels, queries and their order. To record another reference, run `node --import tsx bench/menu.ts --snapshot` on the reference code and save its output separately. Zero represents a target outside the displayed five.
+
+| English query set | Queries | First at d4f68b9 | First now | Top five at d4f68b9 | Top five now |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Transfer | 74 | 64 | 68 | 72 | 73 |
-| Retention transfer | 96 | 61 | 74 | 92 | 92 |
-| Additional | 48 | 32 | 37 | 47 | 47 |
-| Combined menu | 218 | 92 | 101 | 149 | 172 |
+| Transfer | 74 | 68 | 68 | 73 | 73 |
+| Retention transfer | 96 | 74 | 74 | 92 | 92 |
+| Additional | 48 | 37 | 37 | 47 | 47 |
+| Combined menu | 218 | 101 | 107 | 172 | 173 |
 
 The first three sets contain six labels per menu. All informed tuning, so treat them as regression tests. With six labels, even a random ordering includes the answer in the first five about 83% of the time.
 
 The combined test replays those same 218 queries against all 108 labels at once. It keeps the original target even when other menus might introduce valid alternatives. These tests do not measure abstention, multilingual queries or accuracy on user traffic.
+
+### Historical tradeoffs
+
+The combined menu gained 19 first-place hits and lost 10 from `4972740` to `d4f68b9`. The action and object change recovered four of those ten and improved two other queries. No first-place or top-five hits were lost in this revision. These comparisons use the same int8 weights and lexical precedence throughout.
+
+On the 1,120 positive expanded development cases, adding the English ranking rules to the original demo gained 70 first-place hits and lost 42. The total rose from 827 to 855. All 352 development cases constructed by removing the expected answer still return suggestions. See the [model readiness audit](model-readiness-audit.md) for limits of those negative labels.
