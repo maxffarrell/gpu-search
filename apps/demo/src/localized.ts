@@ -23,7 +23,7 @@ const vocabulary = [
 ];
 
 function normalize(text: string) {
-  return text.normalize('NFKC').toLowerCase().replace(/\(&?([a-z])\)/g, ' ').replace(/\.+$/, '').trim();
+  return text.normalize('NFKC').toLowerCase().replace(/\.+$/, '').replace(/\(&?[a-z]\)$/, '').trim();
 }
 
 const japaneseScript = /[\p{Script=Hiragana}\p{Script=Katakana}]/u;
@@ -42,7 +42,10 @@ const languages = vocabulary.map((groups, i) => {
   const matcher = new RegExp(phrase, 'gu');
   const trigger = new RegExp(phrase, 'u');
   function tokenize(text: string) {
-    const input = i === 0 ? text.replace(/(?:する|したい|してください)$/u, '') : text;
+    // Restore the dictionary form of common verbs before removing auxiliary endings.
+    const input = i === 0 ? text
+      .replace(/(消|隠|探|移)し(?:たい|てください)$/u, '$1す')
+      .replace(/(?:する|したい|してください)$/u, '') : text;
     const canonical = input.replace(matcher, word => ' ' + names.get(word) + ' ');
     const words = i === 0
       ? canonical.split(/[^\p{L}\p{N}]+|[をのにはがでと]+/u)
@@ -56,7 +59,7 @@ const modifiers = new Set(['現在', '開いている', 'ランダムな', 'aktu
 
 function languageFor(text: string) {
   if (japaneseScript.test(text) || (/\p{Script=Han}/u.test(text) && languages[0].trigger.test(text))) return languages[0];
-  return languages.find((lang, i) => i !== 0 && lang.trigger.test(text));
+  return languages.find((lang, i) => i !== 0 && lang.trigger.test(text.replace(/\btotp\b/g, '')));
 }
 
 function signature(words: Set<string>) {
@@ -86,7 +89,8 @@ export function prepareLocalized(menu: readonly Candidate[]) {
   return (query: string, raw: readonly ModelScore[], ranked: readonly ModelScore[]) => {
     const text = normalize(query);
     const language = languageFor(text);
-    if (!language || /ない|ずに|以外|除く|\b(?:nicht|no|pas|sans|sin)\b/u.test(text)) return ranked;
+    // Unordered matching cannot distinguish reversed conversions.
+    if (!language || /ない|ずに|以外|除く|変換|から.+へ|\b(?:nicht|no|pas|sans|sin)\b/u.test(text)) return ranked;
     const wanted = language.tokenize(text);
     if (wanted.size < 2) return ranked;
     const index = indexFor(language);

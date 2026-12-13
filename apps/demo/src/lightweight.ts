@@ -58,13 +58,14 @@ function roots(text: string) {
     /^[a-z]{4,}(?:ing|ed|er|e)$/.test(word) ? word.replace(/(?:ing|ed|er|e)$/, '') : word));
 }
 
-export function prepareLightweight(menu: readonly Candidate[]) {
-  const localized = prepareLocalized(menu);
+const negated = /\b(?:not|never|without|don['’]t)\b/i;
+
+export function prepareUnicodeFallback(menu: readonly Candidate[]) {
   const intent = prepareIntent(menu);
   const unicode = prepareUnicode(menu);
   const fields = new Map(menu.map(c => [c.id, [c.label, ...c.aliases ?? []].map(roots)]));
   return (query: string, scores: readonly ModelScore[]) => {
-    if (!scores.length || /\b(?:not|never|without|don['’]t)\b/i.test(query)) return scores;
+    if (!scores.length || negated.test(query)) return scores;
     const wanted = roots(query);
     const chars = unicode(query);
     let strongest = 0;
@@ -90,8 +91,17 @@ export function prepareLightweight(menu: readonly Candidate[]) {
     // Preserve an intent override or a clear raw cosine winner.
     const evidence = best.overlap + best.similarity + .4 * best.original.score;
     const clearWinner = best.original.score - (scores[1]?.score ?? 0) >= .14;
-    if (best.id === ranked[0].id && !clearWinner && evidence < Math.min(.45, menu.length * .01)) return localized(query, scores, []);
+    if (best.id === ranked[0].id && !clearWinner && evidence < Math.min(.45, menu.length * .01)) return [];
     // Keep the actual cosine values available to callers and raw inspection.
-    return localized(query, scores, ordered.map(r => r.original));
+    return ordered.map(r => r.original);
+  };
+}
+
+export function prepareLightweight(menu: readonly Candidate[]) {
+  const fallback = prepareUnicodeFallback(menu);
+  const localized = prepareLocalized(menu);
+  return (query: string, scores: readonly ModelScore[]) => {
+    if (!scores.length || negated.test(query)) return scores;
+    return localized(query, scores, fallback(query, scores));
   };
 }

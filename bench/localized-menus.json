@@ -1,0 +1,1962 @@
+[
+{
+ "lang": "de",
+ "digest": "3ae0769894a0c22d8ee1063985f68fe351ab3dd2d55d7c386677fd379fff6de2",
+ "candidates": [
+  {
+   "id": "0",
+   "label": "Beenden"
+  },
+  {
+   "id": "1",
+   "label": "Über"
+  },
+  {
+   "id": "2",
+   "label": "Nach Updates suchen"
+  },
+  {
+   "id": "3",
+   "label": "Datenbank öffnen"
+  },
+  {
+   "id": "4",
+   "label": "Datenbank speichern"
+  },
+  {
+   "id": "5",
+   "label": "Datenbank schließen"
+  },
+  {
+   "id": "6",
+   "label": "Neue Datenbank"
+  },
+  {
+   "id": "7",
+   "label": "Mit Datenbank zusammenführen"
+  },
+  {
+   "id": "8",
+   "label": "Neuer Eintrag"
+  },
+  {
+   "id": "9",
+   "label": "Eintrag bearbeiten"
+  },
+  {
+   "id": "10",
+   "label": "Abgelaufener Eintrag"
+  },
+  {
+   "id": "11",
+   "label": "Eintrag löschen"
+  },
+  {
+   "id": "12",
+   "label": "Neue Gruppe"
+  },
+  {
+   "id": "13",
+   "label": "Gruppe bearbeiten"
+  },
+  {
+   "id": "14",
+   "label": "Gruppe löschen"
+  },
+  {
+   "id": "15",
+   "label": "Alle Favicons herunterladen"
+  },
+  {
+   "id": "16",
+   "label": "Sortieren A-Z"
+  },
+  {
+   "id": "17",
+   "label": "Sortieren Z-A"
+  },
+  {
+   "id": "18",
+   "label": "Datenbank speichern als"
+  },
+  {
+   "id": "19",
+   "label": "Datenbank-Sicherheit"
+  },
+  {
+   "id": "20",
+   "label": "Datenbank-Berichte"
+  },
+  {
+   "id": "21",
+   "label": "Datenbank-Einstellungen"
+  },
+  {
+   "id": "22",
+   "label": "Passkeys"
+  },
+  {
+   "id": "23",
+   "label": "Passkey importieren"
+  },
+  {
+   "id": "24",
+   "label": "Eintrag klonen"
+  },
+  {
+   "id": "25",
+   "label": "Nach oben verschieben"
+  },
+  {
+   "id": "26",
+   "label": "Nach unten verschieben"
+  },
+  {
+   "id": "27",
+   "label": "Benutzernamen kopieren"
+  },
+  {
+   "id": "28",
+   "label": "Passwort kopieren"
+  },
+  {
+   "id": "29",
+   "label": "Einstellungen"
+  },
+  {
+   "id": "30",
+   "label": "Passwortgenerator"
+  },
+  {
+   "id": "31",
+   "label": "Auto-Ausfüllen"
+  },
+  {
+   "id": "32",
+   "label": "Passkey aus Eintrag entfernen"
+  },
+  {
+   "id": "40",
+   "label": "Favicon herunterladen"
+  },
+  {
+   "id": "41",
+   "label": "URL öffnen"
+  },
+  {
+   "id": "42",
+   "label": "Datenbank sperren"
+  },
+  {
+   "id": "43",
+   "label": "Alle Datenbanken sperren"
+  },
+  {
+   "id": "44",
+   "label": "Titel"
+  },
+  {
+   "id": "45",
+   "label": "URL kopieren"
+  },
+  {
+   "id": "46",
+   "label": "Notizen"
+  },
+  {
+   "id": "47",
+   "label": "CSV-Datei"
+  },
+  {
+   "id": "48",
+   "label": "HTML-Datei"
+  },
+  {
+   "id": "49",
+   "label": "KeePass 1-Datenbank"
+  },
+  {
+   "id": "50",
+   "label": "1Password-Tresor"
+  },
+  {
+   "id": "51",
+   "label": "TOTP anzeigen"
+  },
+  {
+   "id": "52",
+   "label": "QR-Code anzeigen"
+  },
+  {
+   "id": "53",
+   "label": "TOTP einrichten"
+  },
+  {
+   "id": "54",
+   "label": "TOTP kopieren"
+  },
+  {
+   "id": "55",
+   "label": "Passwort und TOTP kopieren"
+  },
+  {
+   "id": "56",
+   "label": "Papierkorb leeren"
+  },
+  {
+   "id": "57",
+   "label": "Spenden"
+  },
+  {
+   "id": "58",
+   "label": "Einen Fehler melden"
+  },
+  {
+   "id": "59",
+   "label": "Erste Schritte"
+  },
+  {
+   "id": "60",
+   "label": "Online-Hilfe"
+  },
+  {
+   "id": "61",
+   "label": "Benutzerhandbuch"
+  },
+  {
+   "id": "62",
+   "label": "Tastenkombinationen"
+  },
+  {
+   "id": "63",
+   "label": "Sicherungskopie der Datenbank speichern"
+  },
+  {
+   "id": "64",
+   "label": "Schlüssel zum SSH-Agent hinzufügen"
+  },
+  {
+   "id": "65",
+   "label": "Schlüssel vom SSH-Agent entfernen"
+  },
+  {
+   "id": "66",
+   "label": "Kompakter Modus"
+  },
+  {
+   "id": "67",
+   "label": "Automatisch"
+  },
+  {
+   "id": "68",
+   "label": "Hell"
+  },
+  {
+   "id": "69",
+   "label": "Dunkel"
+  },
+  {
+   "id": "70",
+   "label": "Klassisch (Plattform-nativ)"
+  },
+  {
+   "id": "71",
+   "label": "Menüleiste anzeigen"
+  },
+  {
+   "id": "72",
+   "label": "Symbolleiste anzeigen"
+  },
+  {
+   "id": "73",
+   "label": "Vorschau-Panel anzeigen"
+  },
+  {
+   "id": "74",
+   "label": "Immer oben"
+  },
+  {
+   "id": "75",
+   "label": "Benutzernamen ausblenden"
+  },
+  {
+   "id": "76",
+   "label": "Passwörter ausblenden"
+  },
+  {
+   "id": "78",
+   "label": "Gruppe klonen"
+  },
+  {
+   "id": "80",
+   "label": "XML-Datei"
+  },
+  {
+   "id": "81",
+   "label": "Bildschirmaufnahmen zulassen"
+  },
+  {
+   "id": "82",
+   "label": "1Password 1PUX"
+  },
+  {
+   "id": "83",
+   "label": "Importieren"
+  },
+  {
+   "id": "84",
+   "label": "Gruppen-Panel anzeigen"
+  },
+  {
+   "id": "85",
+   "label": "SSH-Agent löschen"
+  }
+ ],
+ "examples": [
+  {
+   "query": "aktuellen Tresor sperren",
+   "english": "secure current vault",
+   "ids": [
+    "42"
+   ]
+  },
+  {
+   "query": "alle offenen Datenbanken sperren",
+   "english": "lock every open vault",
+   "ids": [
+    "43"
+   ]
+  },
+  {
+   "query": "zufälliges Kennwort erstellen",
+   "english": "make random password",
+   "ids": [
+    "30"
+   ]
+  },
+  {
+   "query": "Anmeldenamen kopieren",
+   "english": "copy login name",
+   "ids": [
+    "27"
+   ]
+  },
+  {
+   "query": "Passwort in die Zwischenablage",
+   "english": "copy passwrod",
+   "ids": [
+    "28"
+   ]
+  },
+  {
+   "query": "Passwort samt Einmalcode kopieren",
+   "english": "copy password with one time code",
+   "ids": [
+    "55"
+   ]
+  },
+  {
+   "query": "QR Code anzeigen",
+   "english": "display qr",
+   "ids": [
+    "52"
+   ]
+  },
+  {
+   "query": "aktuellen Einmalcode ansehen",
+   "english": "see authenticator code",
+   "ids": [
+    "51"
+   ]
+  },
+  {
+   "query": "Zwei Faktor Code einrichten",
+   "english": "configure totp",
+   "ids": [
+    "53"
+   ]
+  },
+  {
+   "query": "Papierkorb leeren",
+   "english": "purge deleted logins",
+   "ids": [
+    "56"
+   ]
+  },
+  {
+   "query": "Zugangsdaten duplizieren",
+   "english": "duplicate credential",
+   "ids": [
+    "24"
+   ]
+  },
+  {
+   "query": "Gruppe verdoppeln",
+   "english": "duplicate group",
+   "ids": [
+    "78"
+   ]
+  },
+  {
+   "query": "alle Webseitensymbole laden",
+   "english": "get icons for all sites",
+   "ids": [
+    "15"
+   ]
+  },
+  {
+   "query": "Symbol der Seite herunterladen",
+   "english": "fetch site icon",
+   "ids": [
+    "40"
+   ]
+  },
+  {
+   "query": "Sicherung der Datenbank erstellen",
+   "english": "back up my vault",
+   "ids": [
+    "63"
+   ]
+  },
+  {
+   "query": "Tresore zusammenführen",
+   "english": "combine password databases",
+   "ids": [
+    "7"
+   ]
+  },
+  {
+   "query": "Kennwörter verbergen",
+   "english": "conceal passwords",
+   "ids": [
+    "76"
+   ]
+  },
+  {
+   "query": "Benutzernamen ausblenden",
+   "english": "mask usernames",
+   "ids": [
+    "75"
+   ]
+  },
+  {
+   "query": "Zugangsdaten automatisch eintippen",
+   "english": "type credentials for me",
+   "ids": [
+    "31"
+   ]
+  },
+  {
+   "query": "Alle Passwörter ausdrucken",
+   "ids": []
+  },
+  {
+   "query": "Einmalcode per SMS senden",
+   "ids": []
+  },
+  {
+   "query": "Gespeicherte Passwörter übersetzen",
+   "ids": []
+  },
+  {
+   "query": "Datenbank mit der Cloud synchronisieren",
+   "ids": []
+  },
+  {
+   "query": "Gruppe als PDF exportieren",
+   "ids": []
+  },
+  {
+   "query": "Alle Einträge klonen",
+   "ids": []
+  },
+  {
+   "query": "Benutzernamen ändern und speichern",
+   "ids": []
+  },
+  {
+   "query": "Einmalcode löschen",
+   "ids": []
+  },
+  {
+   "query": "Gruppen zusammenführen",
+   "ids": []
+  },
+  {
+   "query": "Passwort nicht kopieren",
+   "ids": []
+  }
+ ],
+ "source": "https://github.com/keepassxreboot/keepassxc/blob/2bc4c186808a877226d3ec5bc1ed247d0dccc70e/share/translations/keepassxc_de.ts"
+},
+{
+ "lang": "es",
+ "digest": "4c763e5dc21be91664351e2e726832156e6dce2a399fc6d3c2bcf76efd1c5db8",
+ "candidates": [
+  {
+   "id": "0",
+   "label": "Salir"
+  },
+  {
+   "id": "1",
+   "label": "Acerca de"
+  },
+  {
+   "id": "2",
+   "label": "Comprobar actualizaciones"
+  },
+  {
+   "id": "3",
+   "label": "Abrir base de datos"
+  },
+  {
+   "id": "4",
+   "label": "Guardar base de datos"
+  },
+  {
+   "id": "5",
+   "label": "Cerrar base de datos"
+  },
+  {
+   "id": "6",
+   "label": "Nueva base de datos"
+  },
+  {
+   "id": "7",
+   "label": "Combinar desde bases de datos"
+  },
+  {
+   "id": "8",
+   "label": "Nuevo apunte"
+  },
+  {
+   "id": "9",
+   "label": "Editar apunte"
+  },
+  {
+   "id": "10",
+   "label": "Entrada caducada"
+  },
+  {
+   "id": "11",
+   "label": "Eliminar entrada"
+  },
+  {
+   "id": "12",
+   "label": "Nuevo grupo"
+  },
+  {
+   "id": "13",
+   "label": "Editar Grupo"
+  },
+  {
+   "id": "14",
+   "label": "Eliminar grupo"
+  },
+  {
+   "id": "15",
+   "label": "Descargar todos los favicons"
+  },
+  {
+   "id": "16",
+   "label": "Ordenar A-Z"
+  },
+  {
+   "id": "17",
+   "label": "Ordenar Z-A"
+  },
+  {
+   "id": "18",
+   "label": "Guardar base de datos como"
+  },
+  {
+   "id": "19",
+   "label": "Seguridad de base de datos"
+  },
+  {
+   "id": "20",
+   "label": "Informes de la base de datos"
+  },
+  {
+   "id": "21",
+   "label": "Configuración de base de datos"
+  },
+  {
+   "id": "22",
+   "label": "Claves de acceso"
+  },
+  {
+   "id": "23",
+   "label": "Importar claves de acceso"
+  },
+  {
+   "id": "24",
+   "label": "Duplicar apunte"
+  },
+  {
+   "id": "25",
+   "label": "Mover arriba"
+  },
+  {
+   "id": "26",
+   "label": "Mover abajo"
+  },
+  {
+   "id": "27",
+   "label": "Copiar usuario"
+  },
+  {
+   "id": "28",
+   "label": "Copiar Contraseña"
+  },
+  {
+   "id": "29",
+   "label": "Configuración"
+  },
+  {
+   "id": "30",
+   "label": "Generador de contraseñas"
+  },
+  {
+   "id": "31",
+   "label": "Realizar autoescritura"
+  },
+  {
+   "id": "32",
+   "label": "Eliminar claves de acceso del apunte"
+  },
+  {
+   "id": "40",
+   "label": "Descargar icono"
+  },
+  {
+   "id": "41",
+   "label": "Abrir URL"
+  },
+  {
+   "id": "42",
+   "label": "Bloquear base de datos"
+  },
+  {
+   "id": "43",
+   "label": "Bloquear todas las bases de datos"
+  },
+  {
+   "id": "44",
+   "label": "Título"
+  },
+  {
+   "id": "45",
+   "label": "Copiar URL"
+  },
+  {
+   "id": "46",
+   "label": "Notas"
+  },
+  {
+   "id": "47",
+   "label": "Archivo CSV"
+  },
+  {
+   "id": "48",
+   "label": "Archivo HTML"
+  },
+  {
+   "id": "49",
+   "label": "Base de datos KeePass 1"
+  },
+  {
+   "id": "50",
+   "label": "1Password Vault"
+  },
+  {
+   "id": "51",
+   "label": "Mostrar TOTP"
+  },
+  {
+   "id": "52",
+   "label": "Mostrar código QR"
+  },
+  {
+   "id": "53",
+   "label": "Configurar TOTP"
+  },
+  {
+   "id": "54",
+   "label": "Copiar TOTP"
+  },
+  {
+   "id": "55",
+   "label": "Copiar contraseña y TOTP"
+  },
+  {
+   "id": "56",
+   "label": "Vaciar papelera de reciclaje"
+  },
+  {
+   "id": "57",
+   "label": "Donar"
+  },
+  {
+   "id": "58",
+   "label": "Informar de un error"
+  },
+  {
+   "id": "59",
+   "label": "Guía de inicio"
+  },
+  {
+   "id": "60",
+   "label": "Ayuda en línea"
+  },
+  {
+   "id": "61",
+   "label": "Guía de usuario"
+  },
+  {
+   "id": "62",
+   "label": "Atajos de teclado"
+  },
+  {
+   "id": "63",
+   "label": "Guardar copia de seguridad de base de datos"
+  },
+  {
+   "id": "64",
+   "label": "Añadir clave a agente SSH"
+  },
+  {
+   "id": "65",
+   "label": "Eliminar clave del agente SSH"
+  },
+  {
+   "id": "66",
+   "label": "Modo compacto"
+  },
+  {
+   "id": "67",
+   "label": "Automático"
+  },
+  {
+   "id": "68",
+   "label": "Claro"
+  },
+  {
+   "id": "69",
+   "label": "Oscuro"
+  },
+  {
+   "id": "70",
+   "label": "Clásico (Plataforma-nativo)"
+  },
+  {
+   "id": "71",
+   "label": "Mostrar barre del menu"
+  },
+  {
+   "id": "72",
+   "label": "Mostrar barra de herramientas"
+  },
+  {
+   "id": "73",
+   "label": "Mostrar panel de previsualización"
+  },
+  {
+   "id": "74",
+   "label": "Siempre encima"
+  },
+  {
+   "id": "75",
+   "label": "Ocultar usuarios"
+  },
+  {
+   "id": "76",
+   "label": "Ocultar contraseñas"
+  },
+  {
+   "id": "78",
+   "label": "Clonar grupo"
+  },
+  {
+   "id": "80",
+   "label": "Archivo XML"
+  },
+  {
+   "id": "81",
+   "label": "Permitir captura de pantalla"
+  },
+  {
+   "id": "82",
+   "label": "1Password 1PUX"
+  },
+  {
+   "id": "83",
+   "label": "Importar"
+  },
+  {
+   "id": "84",
+   "label": "Mostrar panel de grupo"
+  },
+  {
+   "id": "85",
+   "label": "Borrar agente SSH"
+  }
+ ],
+ "examples": [
+  {
+   "query": "bloquear la base actual",
+   "english": "secure current vault",
+   "ids": [
+    "42"
+   ]
+  },
+  {
+   "query": "bloquear todas las bóvedas abiertas",
+   "english": "lock every open vault",
+   "ids": [
+    "43"
+   ]
+  },
+  {
+   "query": "crear contraseña aleatoria",
+   "english": "make random password",
+   "ids": [
+    "30"
+   ]
+  },
+  {
+   "query": "copiar nombre de usuario",
+   "english": "copy login name",
+   "ids": [
+    "27"
+   ]
+  },
+  {
+   "query": "copiar clave al portapapeles",
+   "english": "copy passwrod",
+   "ids": [
+    "28"
+   ]
+  },
+  {
+   "query": "copiar contraseña y código temporal",
+   "english": "copy password with one time code",
+   "ids": [
+    "55"
+   ]
+  },
+  {
+   "query": "mostrar código QR",
+   "english": "display qr",
+   "ids": [
+    "52"
+   ]
+  },
+  {
+   "query": "ver código de un solo uso",
+   "english": "see authenticator code",
+   "ids": [
+    "51"
+   ]
+  },
+  {
+   "query": "configurar autenticación TOTP",
+   "english": "configure totp",
+   "ids": [
+    "53"
+   ]
+  },
+  {
+   "query": "vaciar papelera",
+   "english": "purge deleted logins",
+   "ids": [
+    "56"
+   ]
+  },
+  {
+   "query": "duplicar credencial",
+   "english": "duplicate credential",
+   "ids": [
+    "24"
+   ]
+  },
+  {
+   "query": "hacer copia del grupo",
+   "english": "duplicate group",
+   "ids": [
+    "78"
+   ]
+  },
+  {
+   "query": "descargar todos los iconos web",
+   "english": "get icons for all sites",
+   "ids": [
+    "15"
+   ]
+  },
+  {
+   "query": "obtener icono del sitio",
+   "english": "fetch site icon",
+   "ids": [
+    "40"
+   ]
+  },
+  {
+   "query": "crear respaldo de la base",
+   "english": "back up my vault",
+   "ids": [
+    "63"
+   ]
+  },
+  {
+   "query": "combinar bases de datos",
+   "english": "combine password databases",
+   "ids": [
+    "7"
+   ]
+  },
+  {
+   "query": "ocultar contraseñas",
+   "english": "conceal passwords",
+   "ids": [
+    "76"
+   ]
+  },
+  {
+   "query": "esconder usuarios",
+   "english": "mask usernames",
+   "ids": [
+    "75"
+   ]
+  },
+  {
+   "query": "escribir credenciales automáticamente",
+   "english": "type credentials for me",
+   "ids": [
+    "31"
+   ]
+  },
+  {
+   "query": "imprimir todas las contraseñas",
+   "ids": []
+  },
+  {
+   "query": "enviar código temporal por SMS",
+   "ids": []
+  },
+  {
+   "query": "traducir la contraseña",
+   "ids": []
+  },
+  {
+   "query": "sincronizar base de datos con la nube",
+   "ids": []
+  },
+  {
+   "query": "exportar grupo a PDF",
+   "ids": []
+  },
+  {
+   "query": "duplicar todos los grupos",
+   "ids": []
+  },
+  {
+   "query": "copiar todas las contraseñas",
+   "ids": []
+  },
+  {
+   "query": "eliminar código temporal",
+   "ids": []
+  },
+  {
+   "query": "combinar grupos",
+   "ids": []
+  },
+  {
+   "query": "no copiar contraseña",
+   "ids": []
+  }
+ ],
+ "source": "https://github.com/keepassxreboot/keepassxc/blob/2bc4c186808a877226d3ec5bc1ed247d0dccc70e/share/translations/keepassxc_es.ts"
+},
+{
+ "lang": "fr",
+ "digest": "12fb775fa1dd7bbd123e55f9eec340418feeb0847d6b7ba1c377c8e5559cf02a",
+ "candidates": [
+  {
+   "id": "0",
+   "label": "Fermer"
+  },
+  {
+   "id": "1",
+   "label": "À propos"
+  },
+  {
+   "id": "2",
+   "label": "Chercher des mises à jour"
+  },
+  {
+   "id": "3",
+   "label": "Ouvrir une base de données"
+  },
+  {
+   "id": "4",
+   "label": "Enregistrer la base de données"
+  },
+  {
+   "id": "5",
+   "label": "Fermer la base de données"
+  },
+  {
+   "id": "6",
+   "label": "Nouvelle base de données"
+  },
+  {
+   "id": "7",
+   "label": "Fusionner à partir d’une base de données"
+  },
+  {
+   "id": "8",
+   "label": "Nouvelle entrée"
+  },
+  {
+   "id": "9",
+   "label": "Modifier l’entrée"
+  },
+  {
+   "id": "10",
+   "label": "Faire expirer l’entrée"
+  },
+  {
+   "id": "11",
+   "label": "Supprimer l’entrée"
+  },
+  {
+   "id": "12",
+   "label": "Nouveau groupe"
+  },
+  {
+   "id": "13",
+   "label": "Modifier le groupe"
+  },
+  {
+   "id": "14",
+   "label": "Supprimer le groupe"
+  },
+  {
+   "id": "15",
+   "label": "Télécharger tous les favoricônes"
+  },
+  {
+   "id": "16",
+   "label": "Trier de A à Z"
+  },
+  {
+   "id": "17",
+   "label": "Trier de Z à A"
+  },
+  {
+   "id": "18",
+   "label": "Enregistrer la base de données sous"
+  },
+  {
+   "id": "19",
+   "label": "Sécurité de la base de données"
+  },
+  {
+   "id": "20",
+   "label": "Relevés de la base données"
+  },
+  {
+   "id": "21",
+   "label": "Paramètres de la base de données"
+  },
+  {
+   "id": "22",
+   "label": "Clés d’accès"
+  },
+  {
+   "id": "23",
+   "label": "Importer une clé d’accès"
+  },
+  {
+   "id": "24",
+   "label": "Cloner l’entrée"
+  },
+  {
+   "id": "25",
+   "label": "Déplacer vers le haut"
+  },
+  {
+   "id": "26",
+   "label": "Déplacer vers le bas"
+  },
+  {
+   "id": "27",
+   "label": "Copier le nom d’utilisateur"
+  },
+  {
+   "id": "28",
+   "label": "Copier le mot de passe"
+  },
+  {
+   "id": "29",
+   "label": "Paramètres"
+  },
+  {
+   "id": "30",
+   "label": "Générateur de mots de passe"
+  },
+  {
+   "id": "31",
+   "label": "Saisir automatiquement"
+  },
+  {
+   "id": "32",
+   "label": "Supprimer la clé d’accès de l’entrée"
+  },
+  {
+   "id": "40",
+   "label": "Télécharger la favoricône"
+  },
+  {
+   "id": "41",
+   "label": "Ouvrir l’URL"
+  },
+  {
+   "id": "42",
+   "label": "Verrouiller la base de données"
+  },
+  {
+   "id": "43",
+   "label": "Verrouiller toutes les bases de données"
+  },
+  {
+   "id": "44",
+   "label": "Titre"
+  },
+  {
+   "id": "45",
+   "label": "Copier l’URL"
+  },
+  {
+   "id": "46",
+   "label": "Notes"
+  },
+  {
+   "id": "47",
+   "label": "Fichier CSV"
+  },
+  {
+   "id": "48",
+   "label": "Fichier HTML"
+  },
+  {
+   "id": "49",
+   "label": "Base de données KeePass 1"
+  },
+  {
+   "id": "50",
+   "label": "Coffre 1Password"
+  },
+  {
+   "id": "51",
+   "label": "Afficher le TOTP"
+  },
+  {
+   "id": "52",
+   "label": "Afficher le code QR"
+  },
+  {
+   "id": "53",
+   "label": "Configurer le TOTP"
+  },
+  {
+   "id": "54",
+   "label": "Copier le TOTP"
+  },
+  {
+   "id": "55",
+   "label": "Copier le mot de passe et le TOTP"
+  },
+  {
+   "id": "56",
+   "label": "Vider la corbeille"
+  },
+  {
+   "id": "57",
+   "label": "Faire un don"
+  },
+  {
+   "id": "58",
+   "label": "Signaler un bogue"
+  },
+  {
+   "id": "59",
+   "label": "Guide de démarrage"
+  },
+  {
+   "id": "60",
+   "label": "Aide en ligne"
+  },
+  {
+   "id": "61",
+   "label": "Guide d’utilisation"
+  },
+  {
+   "id": "62",
+   "label": "Raccourcis clavier"
+  },
+  {
+   "id": "63",
+   "label": "Enregistrer la sauvegarde de la base de données"
+  },
+  {
+   "id": "64",
+   "label": "Ajouter une clé à l’agent SSH"
+  },
+  {
+   "id": "65",
+   "label": "Supprimer la clé de l’agent SSH"
+  },
+  {
+   "id": "66",
+   "label": "Mode compact"
+  },
+  {
+   "id": "67",
+   "label": "Automatique"
+  },
+  {
+   "id": "68",
+   "label": "Clair"
+  },
+  {
+   "id": "69",
+   "label": "Sombre"
+  },
+  {
+   "id": "70",
+   "label": "Classique (de la plateforme)"
+  },
+  {
+   "id": "71",
+   "label": "Afficher la barre de menus"
+  },
+  {
+   "id": "72",
+   "label": "Afficher la barre d’outils"
+  },
+  {
+   "id": "73",
+   "label": "Afficher le panneau de prévisualisation"
+  },
+  {
+   "id": "74",
+   "label": "Toujours au premier plan"
+  },
+  {
+   "id": "75",
+   "label": "Cacher les noms d’utilisateur"
+  },
+  {
+   "id": "76",
+   "label": "Cacher les mots de passe"
+  },
+  {
+   "id": "78",
+   "label": "Cloner le groupe"
+  },
+  {
+   "id": "80",
+   "label": "Fichier XML"
+  },
+  {
+   "id": "81",
+   "label": "Autoriser les captures d’écran"
+  },
+  {
+   "id": "82",
+   "label": "1PUX 1Password"
+  },
+  {
+   "id": "83",
+   "label": "Importer"
+  },
+  {
+   "id": "84",
+   "label": "Afficher le panneau des groupes"
+  },
+  {
+   "id": "85",
+   "label": "Vider l’agent SSH"
+  }
+ ],
+ "examples": [
+  {
+   "query": "verrouiller le coffre actif",
+   "english": "secure current vault",
+   "ids": [
+    "42"
+   ]
+  },
+  {
+   "query": "verrouiller toutes les bases ouvertes",
+   "english": "lock every open vault",
+   "ids": [
+    "43"
+   ]
+  },
+  {
+   "query": "créer un mot de passe aléatoire",
+   "english": "make random password",
+   "ids": [
+    "30"
+   ]
+  },
+  {
+   "query": "copier le nom de connexion",
+   "english": "copy login name",
+   "ids": [
+    "27"
+   ]
+  },
+  {
+   "query": "copier le mot de passe",
+   "english": "copy passwrod",
+   "ids": [
+    "28"
+   ]
+  },
+  {
+   "query": "copier le mot de passe et le code temporaire",
+   "english": "copy password with one time code",
+   "ids": [
+    "55"
+   ]
+  },
+  {
+   "query": "afficher le code QR",
+   "english": "display qr",
+   "ids": [
+    "52"
+   ]
+  },
+  {
+   "query": "voir le code à usage unique",
+   "english": "see authenticator code",
+   "ids": [
+    "51"
+   ]
+  },
+  {
+   "query": "configurer le TOTP",
+   "english": "configure totp",
+   "ids": [
+    "53"
+   ]
+  },
+  {
+   "query": "vider la corbeille",
+   "english": "purge deleted logins",
+   "ids": [
+    "56"
+   ]
+  },
+  {
+   "query": "dupliquer un identifiant",
+   "english": "duplicate credential",
+   "ids": [
+    "24"
+   ]
+  },
+  {
+   "query": "faire une copie du groupe",
+   "english": "duplicate group",
+   "ids": [
+    "78"
+   ]
+  },
+  {
+   "query": "télécharger toutes les icônes des sites",
+   "english": "get icons for all sites",
+   "ids": [
+    "15"
+   ]
+  },
+  {
+   "query": "obtenir la favicon du site",
+   "english": "fetch site icon",
+   "ids": [
+    "40"
+   ]
+  },
+  {
+   "query": "faire une sauvegarde de secours",
+   "english": "back up my vault",
+   "ids": [
+    "63"
+   ]
+  },
+  {
+   "query": "fusionner deux bases",
+   "english": "combine password databases",
+   "ids": [
+    "7"
+   ]
+  },
+  {
+   "query": "masquer les mots de passe",
+   "english": "conceal passwords",
+   "ids": [
+    "76"
+   ]
+  },
+  {
+   "query": "cacher les noms utilisateur",
+   "english": "mask usernames",
+   "ids": [
+    "75"
+   ]
+  },
+  {
+   "query": "saisir automatiquement les identifiants",
+   "english": "type credentials for me",
+   "ids": [
+    "31"
+   ]
+  },
+  {
+   "query": "imprimer les mots de passe",
+   "ids": []
+  },
+  {
+   "query": "envoyer le code temporaire par SMS",
+   "ids": []
+  },
+  {
+   "query": "traduire le mot de passe",
+   "ids": []
+  },
+  {
+   "query": "synchroniser la base avec le cloud",
+   "ids": []
+  },
+  {
+   "query": "exporter le groupe en PDF",
+   "ids": []
+  },
+  {
+   "query": "dupliquer tous les groupes",
+   "ids": []
+  },
+  {
+   "query": "copier tous les mots de passe",
+   "ids": []
+  },
+  {
+   "query": "supprimer le code temporaire",
+   "ids": []
+  },
+  {
+   "query": "fusionner les groupes",
+   "ids": []
+  },
+  {
+   "query": "ne pas copier le mot de passe",
+   "ids": []
+  }
+ ],
+ "source": "https://github.com/keepassxreboot/keepassxc/blob/2bc4c186808a877226d3ec5bc1ed247d0dccc70e/share/translations/keepassxc_fr.ts"
+},
+{
+ "lang": "ja",
+ "digest": "0f96e5eb1228966d4f91d80e5c00f3c9451fec160badf94e6cfdb8b2cf1a443c",
+ "candidates": [
+  {
+   "id": "0",
+   "label": "終了(Q)"
+  },
+  {
+   "id": "1",
+   "label": "このソフトウェアについて(A)"
+  },
+  {
+   "id": "2",
+   "label": "更新を確認(C)"
+  },
+  {
+   "id": "3",
+   "label": "データベースを開く"
+  },
+  {
+   "id": "4",
+   "label": "データベースを保存(S)"
+  },
+  {
+   "id": "5",
+   "label": "データベースを閉じる(C)"
+  },
+  {
+   "id": "6",
+   "label": "新しいデータベース(N)"
+  },
+  {
+   "id": "7",
+   "label": "データベースからマージ"
+  },
+  {
+   "id": "8",
+   "label": "新しいエントリー"
+  },
+  {
+   "id": "9",
+   "label": "エントリーを編集"
+  },
+  {
+   "id": "10",
+   "label": "有効期限切れのエントリー"
+  },
+  {
+   "id": "11",
+   "label": "エントリーを削除(D)"
+  },
+  {
+   "id": "12",
+   "label": "新しいグループ(N)"
+  },
+  {
+   "id": "13",
+   "label": "グループを編集"
+  },
+  {
+   "id": "14",
+   "label": "グループを削除"
+  },
+  {
+   "id": "15",
+   "label": "すべてのファビコンをダウンロード"
+  },
+  {
+   "id": "16",
+   "label": "並べ替え (A-Z)(A)"
+  },
+  {
+   "id": "17",
+   "label": "並べ替え (Z-A)(Z)"
+  },
+  {
+   "id": "18",
+   "label": "データベースを別名で保存"
+  },
+  {
+   "id": "19",
+   "label": "データベースのセキュリティ(S)"
+  },
+  {
+   "id": "20",
+   "label": "データベースのレポート(R)"
+  },
+  {
+   "id": "21",
+   "label": "データベースの設定(D)"
+  },
+  {
+   "id": "22",
+   "label": "パスキー"
+  },
+  {
+   "id": "23",
+   "label": "パスキーをインポート"
+  },
+  {
+   "id": "24",
+   "label": "エントリーを複製"
+  },
+  {
+   "id": "25",
+   "label": "上に移動(P)"
+  },
+  {
+   "id": "26",
+   "label": "下に移動(W)"
+  },
+  {
+   "id": "27",
+   "label": "ユーザー名をコピー"
+  },
+  {
+   "id": "28",
+   "label": "パスワードをコピー"
+  },
+  {
+   "id": "29",
+   "label": "設定"
+  },
+  {
+   "id": "30",
+   "label": "パスワード生成"
+  },
+  {
+   "id": "31",
+   "label": "自動入力を実行(A)"
+  },
+  {
+   "id": "32",
+   "label": "エントリーからパスキーを削除する"
+  },
+  {
+   "id": "40",
+   "label": "ファビコンをダウンロード(F)"
+  },
+  {
+   "id": "41",
+   "label": "URL を開く(U)"
+  },
+  {
+   "id": "42",
+   "label": "データベースをロック(L)"
+  },
+  {
+   "id": "43",
+   "label": "すべてのデータベースをロック(A)"
+  },
+  {
+   "id": "44",
+   "label": "タイトル(T)"
+  },
+  {
+   "id": "45",
+   "label": "URL をコピー"
+  },
+  {
+   "id": "46",
+   "label": "メモ(N)"
+  },
+  {
+   "id": "47",
+   "label": "CSV ファイル"
+  },
+  {
+   "id": "48",
+   "label": "HTML ファイル(H)"
+  },
+  {
+   "id": "49",
+   "label": "KeePass 1 データベース"
+  },
+  {
+   "id": "50",
+   "label": "1Password 保管庫"
+  },
+  {
+   "id": "51",
+   "label": "TOTP を表示"
+  },
+  {
+   "id": "52",
+   "label": "QR コードを表示"
+  },
+  {
+   "id": "53",
+   "label": "TOTP をセットアップ"
+  },
+  {
+   "id": "54",
+   "label": "TOTP をコピー(T)"
+  },
+  {
+   "id": "55",
+   "label": "パスワードと TOTP をコピー"
+  },
+  {
+   "id": "56",
+   "label": "ゴミ箱を空にする(M)"
+  },
+  {
+   "id": "57",
+   "label": "寄付(D)"
+  },
+  {
+   "id": "58",
+   "label": "バグを報告(B)"
+  },
+  {
+   "id": "59",
+   "label": "スタートガイド(G)"
+  },
+  {
+   "id": "60",
+   "label": "オンラインヘルプ(O)"
+  },
+  {
+   "id": "61",
+   "label": "ユーザーガイド(U)"
+  },
+  {
+   "id": "62",
+   "label": "キーボードショートカット(K)"
+  },
+  {
+   "id": "63",
+   "label": "データベースのバックアップを保存"
+  },
+  {
+   "id": "64",
+   "label": "SSH エージェントに鍵を追加"
+  },
+  {
+   "id": "65",
+   "label": "SSH エージェントから鍵を削除"
+  },
+  {
+   "id": "66",
+   "label": "コンパクトモード"
+  },
+  {
+   "id": "67",
+   "label": "自動"
+  },
+  {
+   "id": "68",
+   "label": "ライト"
+  },
+  {
+   "id": "69",
+   "label": "ダーク"
+  },
+  {
+   "id": "70",
+   "label": "クラシック (プラットフォームネイティブ)"
+  },
+  {
+   "id": "71",
+   "label": "メニューバーを表示"
+  },
+  {
+   "id": "72",
+   "label": "ツールバーを表示"
+  },
+  {
+   "id": "73",
+   "label": "プレビューパネルを表示"
+  },
+  {
+   "id": "74",
+   "label": "常に最前面に表示"
+  },
+  {
+   "id": "75",
+   "label": "ユーザー名を隠す"
+  },
+  {
+   "id": "76",
+   "label": "パスワードを隠す"
+  },
+  {
+   "id": "78",
+   "label": "グループを複製"
+  },
+  {
+   "id": "80",
+   "label": "XML ファイル(X)"
+  },
+  {
+   "id": "81",
+   "label": "スクリーンキャプチャを許可"
+  },
+  {
+   "id": "82",
+   "label": "1Password 1PUX"
+  },
+  {
+   "id": "83",
+   "label": "インポート"
+  },
+  {
+   "id": "84",
+   "label": "グループパネルを表示"
+  },
+  {
+   "id": "85",
+   "label": "SSH エージェントをクリア"
+  }
+ ],
+ "examples": [
+  {
+   "query": "今のデータベースをロック",
+   "english": "secure current vault",
+   "ids": [
+    "42"
+   ]
+  },
+  {
+   "query": "開いているデータベースをすべて施錠",
+   "english": "lock every open vault",
+   "ids": [
+    "43"
+   ]
+  },
+  {
+   "query": "ランダムなパスワードを作る",
+   "english": "make random password",
+   "ids": [
+    "30"
+   ]
+  },
+  {
+   "query": "ログイン名をコピー",
+   "english": "copy login name",
+   "ids": [
+    "27"
+   ]
+  },
+  {
+   "query": "パスワードをクリップボードに入れる",
+   "english": "copy passwrod",
+   "ids": [
+    "28"
+   ]
+  },
+  {
+   "query": "パスワードとワンタイムコードをコピー",
+   "english": "copy password with one time code",
+   "ids": [
+    "55"
+   ]
+  },
+  {
+   "query": "QRコードを見る",
+   "english": "display qr",
+   "ids": [
+    "52"
+   ]
+  },
+  {
+   "query": "現在のワンタイムパスワードを表示",
+   "english": "see authenticator code",
+   "ids": [
+    "51"
+   ]
+  },
+  {
+   "query": "TOTPを設定する",
+   "english": "configure totp",
+   "ids": [
+    "53"
+   ]
+  },
+  {
+   "query": "ごみ箱を空にする",
+   "english": "purge deleted logins",
+   "ids": [
+    "56"
+   ]
+  },
+  {
+   "query": "ログイン情報を複製",
+   "english": "duplicate credential",
+   "ids": [
+    "24"
+   ]
+  },
+  {
+   "query": "グループのコピーを作成",
+   "english": "duplicate group",
+   "ids": [
+    "78"
+   ]
+  },
+  {
+   "query": "全サイトのアイコンを取得",
+   "english": "get icons for all sites",
+   "ids": [
+    "15"
+   ]
+  },
+  {
+   "query": "サイトのアイコンをダウンロード",
+   "english": "fetch site icon",
+   "ids": [
+    "40"
+   ]
+  },
+  {
+   "query": "データベースのバックアップを作る",
+   "english": "back up my vault",
+   "ids": [
+    "63"
+   ]
+  },
+  {
+   "query": "データベースを統合",
+   "english": "combine password databases",
+   "ids": [
+    "7"
+   ]
+  },
+  {
+   "query": "パスワードを隠す",
+   "english": "conceal passwords",
+   "ids": [
+    "76"
+   ]
+  },
+  {
+   "query": "ユーザー名を非表示にする",
+   "english": "mask usernames",
+   "ids": [
+    "75"
+   ]
+  },
+  {
+   "query": "ログイン情報を自動入力",
+   "english": "type credentials for me",
+   "ids": [
+    "31"
+   ]
+  },
+  {
+   "query": "すべてのパスワードを印刷",
+   "ids": []
+  },
+  {
+   "query": "ワンタイムコードをメールで送信",
+   "ids": []
+  },
+  {
+   "query": "パスワードを翻訳",
+   "ids": []
+  },
+  {
+   "query": "データベースをクラウドと同期",
+   "ids": []
+  },
+  {
+   "query": "グループをPDFに書き出す",
+   "ids": []
+  },
+  {
+   "query": "全てのグループを複製",
+   "ids": []
+  },
+  {
+   "query": "全てのパスワードをコピー",
+   "ids": []
+  },
+  {
+   "query": "ワンタイムコードを削除",
+   "ids": []
+  },
+  {
+   "query": "グループを統合",
+   "ids": []
+  },
+  {
+   "query": "パスワードをコピーしない",
+   "ids": []
+  }
+ ],
+ "source": "https://github.com/keepassxreboot/keepassxc/blob/2bc4c186808a877226d3ec5bc1ed247d0dccc70e/share/translations/keepassxc_ja.ts"
+}
+]
