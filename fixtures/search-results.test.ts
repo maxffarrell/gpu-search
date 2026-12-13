@@ -92,3 +92,30 @@ test('matching the action and object together beats an isolated synonym', async 
   assert.equal(rank('recover the disk from backup', scores)[0].id, 'Restore volume');
   assert.equal(rank('recover my account', scores)[0].id, 'Restore account');
 });
+
+test('lightweight uses Unicode labels and aliases without mutating raw scores', async () => {
+  const { prepareLightweight } = await import('../apps/demo/src/lightweight.js');
+  const menu = [
+    { id: 'one', label: 'OTHER' },
+    { id: 'two', label: '保存する', aliases: ['Café', '𐐀a'] },
+  ];
+  const scores = menu.map((r,i) => ({...r, score: .7 - .4*i}));
+  const rank = prepareLightweight(menu);
+  for (const query of ['保存する', 'ＣＡＦＥ\u0301', '𐐨A']) {
+    assert.equal(rank(query,scores)[0], scores[1]);
+  }
+  assert.equal(scores[0].id, 'one');
+  assert.equal(scores[0].score, .7);
+  assert.deepEqual(rank('保存する',[]), []);
+});
+
+test('weak fallback ties abstain while clear semantic leads and negation retain raw order', async () => {
+  const { prepareLightweight } = await import('../apps/demo/src/lightweight.js');
+  const menu = Array.from({length:50},(_,i)=>({id:String(i),label:'Folder '+i}));
+  const scores = menu.map(r=>({...r,score:.1}));
+  const rank = prepareLightweight(menu);
+  assert.deepEqual(rank('xyzzy',scores), []);
+  assert.deepEqual(rank('do not open folder',scores), scores);
+  scores[0].score = .8;
+  assert.equal(rank('xyzzy',scores)[0],scores[0]);
+});
