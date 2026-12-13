@@ -1,3 +1,4 @@
+import { prepareLocalized } from './localized';
 import { prepareIntent, terms } from './intent';
 import type { Candidate } from '../../../packages/core/src/index.js';
 import type { ModelScore } from '../../../packages/model/runtime.js';
@@ -58,6 +59,7 @@ function roots(text: string) {
 }
 
 export function prepareLightweight(menu: readonly Candidate[]) {
+  const localized = prepareLocalized(menu);
   const intent = prepareIntent(menu);
   const unicode = prepareUnicode(menu);
   const fields = new Map(menu.map(c => [c.id, [c.label, ...c.aliases ?? []].map(roots)]));
@@ -88,8 +90,8 @@ export function prepareLightweight(menu: readonly Candidate[]) {
     // Preserve an intent override or a clear raw cosine winner.
     const evidence = best.overlap + best.similarity + .4 * best.original.score;
     const clearWinner = best.original.score - (scores[1]?.score ?? 0) >= .14;
-    if (best.id === ranked[0].id && !clearWinner && evidence < Math.min(.45, menu.length * .01)) return [];
+    if (best.id === ranked[0].id && !clearWinner && evidence < Math.min(.45, menu.length * .01)) return localized(query, scores, []);
     // Keep the actual cosine values available to callers and raw inspection.
-    return ordered.map(r => r.original);
+    return localized(query, scores, ordered.map(r => r.original));
   };
 }
