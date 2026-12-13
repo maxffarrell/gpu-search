@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { loadModel } from '../packages/model/runtime.js';
 import { createIndex } from '../packages/core/src/lexical.js';
-import { prepareIntent } from '../apps/demo/src/intent.js';
+import { prepareLightweight } from '../apps/demo/src/lightweight.js';
 import { searchResults } from '../apps/demo/src/ranking.js';
 
 // Run with node --import tsx bench/menu.ts. Results include lexical precedence.
@@ -37,7 +37,7 @@ async function measure(dataset: string, menus: Menus) {
     const candidates = Object.keys(menu).map(label => ({ id: label, label }));
     const index = await createIndex(candidates);
     const prepared = model.prepare(candidates);
-    const rank = prepareIntent(candidates);
+    const rank = prepareLightweight(candidates);
     try {
       for (const [id, examples] of Object.entries(menu)) {
         for (const query of examples) {

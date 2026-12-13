@@ -193,7 +193,7 @@ inverse.set('hide', 'view');
 inverse.set('reserve', 'release');
 inverse.set('delete', 'restore');
 
-function terms(text: string) {
+export function terms(text: string) {
   const normalized = text.normalize('NFKC').toLowerCase()
     // Rejoin a split phrasal verb only if the dictionary recognizes it.
     .replace(/\b(turn|switch|log|sign|power|throw|kick|send|bring|run|let|keep|play|take|make) ((?:[a-z]+ ){1,5}?)(on|off|out|online|again|go|aside|see|next|back|away|through|available|offline)\b/g,
@@ -245,7 +245,7 @@ export function prepareIntent(menu: readonly Candidate[]) {
     const rarity = 1 - occurrences / count;
     specificity.set(term, commandMenu ? rarity / Math.sqrt(occurrences) : rarity);
   }
-  return (query: string, scores: readonly ModelScore[]) => {
+  return <T extends ModelScore>(query: string, scores: readonly T[]) => {
     const wanted = terms(query);
     // A negated verb is unreliable evidence for promoting that same action.
     if (/\b(?:not|never|without|don['’]t)\b/i.test(query)) return scores;

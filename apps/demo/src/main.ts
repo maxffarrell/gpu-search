@@ -3,7 +3,7 @@ import { loadModel } from '../../../packages/model/runtime';
 import manifestUrl from '../../../packages/model/experiments/navigation-align0p5-seed29-word085/manifest.json?url';
 import weightsUrl from '../../../packages/model/experiments/navigation-align0p5-seed29-word085/weights.bin?url';
 import './style.css';
-import { prepareIntent } from './intent';
+import { prepareLightweight } from './lightweight';
 import { searchResults } from './ranking';
 
 type Candidate = { id: string; label: string; aliases?: readonly string[]; context?: string };
@@ -33,7 +33,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <section aria-labelledby="search-title"><h2 id="search-title">Results <span>text matches first</span></h2><div id="lexical-results" class="results"></div></section>
       <details class="model-details"><summary>Inspect raw model scores</summary><section aria-labelledby="model-title"><h2 id="model-title">Model scores <span>CPU · cosine</span></h2><div id="model-results" class="results"></div></section></details>
       <p id="run-meta" class="run-meta" role="status" aria-live="polite">Loading model…</p>
-      <p class="note">Exact and fuzzy text matches come first. If none match, Lightweight combines model scores with common English actions and synonyms. Accuracy uses Potion scores. Suggestions are experimental and can be unrelated; they are not confirmed matches.</p>
+      <p class="note">Exact and fuzzy text matches come first. If none match, Lightweight combines Unicode character pairs, model scores and English synonyms. Weak suggestions may be hidden. Accuracy uses Potion scores. Suggestions are experimental and can be unrelated; they are not confirmed matches.</p>
       <details class="editor"><summary>Candidate menu <span id="candidate-count"></span></summary><label for="candidate-json">Edit candidate records as JSON. Search and raw model inspection use the same records.</label><textarea id="candidate-json" spellcheck="false" rows="13"></textarea><div class="actions"><button id="apply">Apply menu</button><button id="reset">Reset</button></div><p id="editor-status" role="status" aria-live="polite"></p></details>
       <details class="model-details"><summary>Model details</summary><p id="model-details">Loading model assets…</p><p>Inference runs locally in your browser. The initial menu contains labels only, without aliases or context. Accuracy mode uses quantized <a href="https://huggingface.co/minishlab/potion-base-4M">Potion Base 4M</a> (<a href="/licenses/potion-model2vec.txt">MIT license</a>). The lightweight model’s training sources: CLINC150 (CC BY 3.0), BANKING77 (CC BY 4.0), VS Code settings (MIT), and Xfce/KDE navigation metadata (retained upstream license notices). GNOME navigation metadata is held out from training. See <a href="https://github.com/maxffarrell/gpu-search/blob/main/docs/navigation-data.md">navigation source evidence</a> and GitHub for attribution and evaluation. Lightweight gives extra weight to actions and terms that distinguish labels or aliases in this menu. Raw model inspection shows the five highest cosine scores without a relevance cutoff. Scores are not confidence ratings.</p></details>
     </main>
@@ -66,7 +66,7 @@ let modeGeneration = 0;
 let preparedModel: ReturnType<Model['prepare']> | undefined;
 let modelState: 'loading' | 'ready' | 'error' = 'loading';
 let candidates: Candidate[] = [];
-let rankIntent = prepareIntent(candidates);
+let rankLightweight = prepareLightweight(candidates);
 let generation = 0;
 let menuGeneration = 0;
 
@@ -105,7 +105,7 @@ async function search() {
     if (current !== generation) return;
     const scores = text.trim() && preparedModel ? preparedModel.score(text) : [];
     const suggestions = !response.results.length && model === lightweight && scores.length
-      ? rankIntent(text, scores) : scores;
+      ? rankLightweight(text, scores) : scores;
     draw('#lexical-results', searchResults(response.results, suggestions));
     if (!text.trim()) empty('#model-results', 'Enter a query');
     else if (preparedModel) {
@@ -134,7 +134,7 @@ async function setCandidates(records: Candidate[]) {
   index = next;
   preparedModel = nextPrepared;
   candidates = nextCandidates;
-  rankIntent = prepareIntent(candidates);
+  rankLightweight = prepareLightweight(candidates);
   document.querySelector('#candidate-count')!.textContent = `${candidates.length} labels`;
   await search();
 }
