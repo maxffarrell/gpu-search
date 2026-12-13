@@ -1,0 +1,2173 @@
+[
+{
+ "product": "Notepadqq",
+ "url": "https://github.com/notepadqq/notepadqq/blob/37652c5efa5fe8720f4eaf9f2e459888c1c6d6d0/src/ui/mainwindow.ui",
+ "sha256": "fe4071994b29a11d825494cf02315b35ab6fb2b6a7f01b454fea4b5c09774ea7",
+ "candidates": [
+  {
+   "id": "0",
+   "label": "Open..."
+  },
+  {
+   "id": "1",
+   "label": "New"
+  },
+  {
+   "id": "2",
+   "label": "Reload from Disk"
+  },
+  {
+   "id": "3",
+   "label": "Save"
+  },
+  {
+   "id": "4",
+   "label": "Save As..."
+  },
+  {
+   "id": "5",
+   "label": "Save a Copy As..."
+  },
+  {
+   "id": "6",
+   "label": "Save All"
+  },
+  {
+   "id": "7",
+   "label": "Rename..."
+  },
+  {
+   "id": "8",
+   "label": "Close"
+  },
+  {
+   "id": "9",
+   "label": "Close All"
+  },
+  {
+   "id": "10",
+   "label": "Close All BUT Current Document"
+  },
+  {
+   "id": "11",
+   "label": "Close Documents to the Left"
+  },
+  {
+   "id": "12",
+   "label": "Close Documents to the Right"
+  },
+  {
+   "id": "13",
+   "label": "Load Session..."
+  },
+  {
+   "id": "14",
+   "label": "Save Session..."
+  },
+  {
+   "id": "15",
+   "label": "Print..."
+  },
+  {
+   "id": "16",
+   "label": "Open All Recent Files"
+  },
+  {
+   "id": "17",
+   "label": "Empty Recent Files List"
+  },
+  {
+   "id": "18",
+   "label": "Exit"
+  },
+  {
+   "id": "19",
+   "label": "Undo"
+  },
+  {
+   "id": "20",
+   "label": "Redo"
+  },
+  {
+   "id": "21",
+   "label": "Cut"
+  },
+  {
+   "id": "22",
+   "label": "Copy"
+  },
+  {
+   "id": "23",
+   "label": "Paste"
+  },
+  {
+   "id": "24",
+   "label": "Delete"
+  },
+  {
+   "id": "25",
+   "label": "Select All"
+  },
+  {
+   "id": "26",
+   "label": "About Notepadqq..."
+  },
+  {
+   "id": "27",
+   "label": "About Qt..."
+  },
+  {
+   "id": "28",
+   "label": "Windows Format"
+  },
+  {
+   "id": "29",
+   "label": "UNIX / OS X Format"
+  },
+  {
+   "id": "30",
+   "label": "Old Mac Format"
+  },
+  {
+   "id": "31",
+   "label": "Show End of Line"
+  },
+  {
+   "id": "32",
+   "label": "Show Tabs"
+  },
+  {
+   "id": "33",
+   "label": "Show All Characters"
+  },
+  {
+   "id": "34",
+   "label": "Show Indent Guide"
+  },
+  {
+   "id": "35",
+   "label": "Show Wrap Symbol"
+  },
+  {
+   "id": "36",
+   "label": "Word wrap"
+  },
+  {
+   "id": "37",
+   "label": "Math Rendering"
+  },
+  {
+   "id": "38",
+   "label": "Copy Full Path to Clipboard"
+  },
+  {
+   "id": "39",
+   "label": "Copy Filename to Clipboard"
+  },
+  {
+   "id": "40",
+   "label": "Copy Directory to Clipboard"
+  },
+  {
+   "id": "41",
+   "label": "Zoom In"
+  },
+  {
+   "id": "42",
+   "label": "Zoom Out"
+  },
+  {
+   "id": "43",
+   "label": "Restore Default Zoom"
+  },
+  {
+   "id": "44",
+   "label": "Move to Other View"
+  },
+  {
+   "id": "45",
+   "label": "Move to a New Window"
+  },
+  {
+   "id": "46",
+   "label": "Open in a New Window"
+  },
+  {
+   "id": "47",
+   "label": "Trim Trailing and save"
+  },
+  {
+   "id": "48",
+   "label": "Modify Shortcut/Delete Macro..."
+  },
+  {
+   "id": "49",
+   "label": "UPPERCASE"
+  },
+  {
+   "id": "50",
+   "label": "lowercase"
+  },
+  {
+   "id": "51",
+   "label": "Convert to UTF-8"
+  },
+  {
+   "id": "52",
+   "label": "Convert to UTF-16BE (UCS-2 Big Endian)"
+  },
+  {
+   "id": "53",
+   "label": "Convert to UTF-16LE (UCS-2 Little Endian)"
+  },
+  {
+   "id": "54",
+   "label": "Convert to UTF-8 without BOM"
+  },
+  {
+   "id": "55",
+   "label": "Run..."
+  },
+  {
+   "id": "56",
+   "label": "Launch in Firefox"
+  },
+  {
+   "id": "57",
+   "label": "Launch in Chromium"
+  },
+  {
+   "id": "58",
+   "label": "Get PHP help"
+  },
+  {
+   "id": "59",
+   "label": "Google Search"
+  },
+  {
+   "id": "60",
+   "label": "Wikipedia Search"
+  },
+  {
+   "id": "61",
+   "label": "Open file(s)"
+  },
+  {
+   "id": "62",
+   "label": "Open file(s) in a new window"
+  },
+  {
+   "id": "63",
+   "label": "Modify Shortcut / Delete Command..."
+  },
+  {
+   "id": "64",
+   "label": "Preferences..."
+  },
+  {
+   "id": "65",
+   "label": "Find..."
+  },
+  {
+   "id": "66",
+   "label": "Find Next"
+  },
+  {
+   "id": "67",
+   "label": "Find Previous"
+  },
+  {
+   "id": "68",
+   "label": "Plain text"
+  },
+  {
+   "id": "69",
+   "label": "Replace..."
+  },
+  {
+   "id": "70",
+   "label": "Reload file interpreted as..."
+  },
+  {
+   "id": "71",
+   "label": "Convert to..."
+  },
+  {
+   "id": "72",
+   "label": "Interpret as UTF-16BE (UCS-2 Big Endian)"
+  },
+  {
+   "id": "73",
+   "label": "Interpret as UTF-8 without BOM"
+  },
+  {
+   "id": "74",
+   "label": "Interpret as UTF-8"
+  },
+  {
+   "id": "75",
+   "label": "Interpret as UTF-16LE (UCS-2 Little Endian)"
+  },
+  {
+   "id": "76",
+   "label": "Default settings"
+  },
+  {
+   "id": "77",
+   "label": "Custom..."
+  },
+  {
+   "id": "78",
+   "label": "Interpret as..."
+  },
+  {
+   "id": "79",
+   "label": "Launch in Chrome"
+  },
+  {
+   "id": "80",
+   "label": "Open a New Window"
+  },
+  {
+   "id": "81",
+   "label": "Advanced Search"
+  },
+  {
+   "id": "82",
+   "label": "Delete Current Line"
+  },
+  {
+   "id": "83",
+   "label": "Duplicate Current Line"
+  },
+  {
+   "id": "84",
+   "label": "Move Line Up"
+  },
+  {
+   "id": "85",
+   "label": "Move Line Down"
+  },
+  {
+   "id": "86",
+   "label": "Transpose Line"
+  },
+  {
+   "id": "87",
+   "label": "Trim Trailing Space"
+  },
+  {
+   "id": "88",
+   "label": "Trim Leading Space"
+  },
+  {
+   "id": "89",
+   "label": "Trim Leading and Trailing Space"
+  },
+  {
+   "id": "90",
+   "label": "EOL to Space"
+  },
+  {
+   "id": "91",
+   "label": "TAB to Space"
+  },
+  {
+   "id": "92",
+   "label": "Space to TAB (All)"
+  },
+  {
+   "id": "93",
+   "label": "Space to TAB (Leading)"
+  },
+  {
+   "id": "94",
+   "label": "Open Folder..."
+  },
+  {
+   "id": "95",
+   "label": "Go to line..."
+  },
+  {
+   "id": "96",
+   "label": "Install Extension..."
+  },
+  {
+   "id": "97",
+   "label": "Full Screen"
+  },
+  {
+   "id": "98",
+   "label": "Show Spaces"
+  },
+  {
+   "id": "99",
+   "label": "Enable Smart Indent"
+  },
+  {
+   "id": "100",
+   "label": "Show Menubar"
+  },
+  {
+   "id": "101",
+   "label": "Show Toolbar"
+  },
+  {
+   "id": "102",
+   "label": "Begin/End Select"
+  },
+  {
+   "id": "103",
+   "label": "Toggle To Former Tab"
+  },
+  {
+   "id": "104",
+   "label": "Text Direction RTL"
+  },
+  {
+   "id": "105",
+   "label": "Text Direction LTR"
+  }
+ ],
+ "examples": [
+  {
+   "query": "close every tab except this one",
+   "ids": [
+    "10"
+   ]
+  },
+  {
+   "query": "close tabs on the left",
+   "ids": [
+    "11"
+   ]
+  },
+  {
+   "query": "reload file from disk",
+   "ids": [
+    "2"
+   ]
+  },
+  {
+   "query": "wipe list of recent documents",
+   "ids": [
+    "17"
+   ]
+  },
+  {
+   "query": "copy just the file name",
+   "ids": [
+    "39"
+   ]
+  },
+  {
+   "query": "put full path on clipboard",
+   "ids": [
+    "38"
+   ]
+  },
+  {
+   "query": "duplicate the active line",
+   "ids": [
+    "83"
+   ]
+  },
+  {
+   "query": "shift this line down",
+   "ids": [
+    "85"
+   ]
+  },
+  {
+   "query": "jump to line number",
+   "ids": [
+    "95"
+   ]
+  },
+  {
+   "query": "wrap long lines",
+   "ids": [
+    "36"
+   ]
+  },
+  {
+   "query": "display line endings",
+   "ids": [
+    "31"
+   ]
+  },
+  {
+   "query": "show indentation guides",
+   "ids": [
+    "34"
+   ]
+  },
+  {
+   "query": "save as utf8 without bom",
+   "ids": [
+    "54"
+   ]
+  },
+  {
+   "query": "strip whitespace at end",
+   "ids": [
+    "87"
+   ]
+  },
+  {
+   "query": "replace tabs with spaces",
+   "ids": [
+    "91"
+   ]
+  },
+  {
+   "query": "right to left writing",
+   "ids": [
+    "104"
+   ]
+  },
+  {
+   "query": "enable smart indnet",
+   "ids": [
+    "99"
+   ]
+  },
+  {
+   "query": "store current session",
+   "ids": [
+    "14"
+   ]
+  },
+  {
+   "query": "return to normal zoom",
+   "ids": [
+    "43"
+   ]
+  },
+  {
+   "query": "launch in chromium",
+   "ids": [
+    "57"
+   ]
+  },
+  {
+   "query": "sort selected lines",
+   "ids": []
+  },
+  {
+   "query": "reopen closed tab",
+   "ids": []
+  },
+  {
+   "query": "close unsaved documents only",
+   "ids": []
+  },
+  {
+   "query": "sync files to cloud",
+   "ids": []
+  },
+  {
+   "query": "print selection as pdf",
+   "ids": []
+  },
+  {
+   "query": "copy as rich text",
+   "ids": []
+  },
+  {
+   "query": "show file size",
+   "ids": []
+  },
+  {
+   "query": "convert tabs to commas",
+   "ids": []
+  },
+  {
+   "query": "delete empty lines",
+   "ids": []
+  },
+  {
+   "query": "compare two documents",
+   "ids": []
+  },
+  {
+   "query": "translate document to french",
+   "ids": []
+  },
+  {
+   "query": "open integrated terminal",
+   "ids": []
+  },
+  {
+   "query": "rename all tabs",
+   "ids": []
+  },
+  {
+   "query": "export document as html",
+   "ids": []
+  },
+  {
+   "query": "start recording macro",
+   "ids": []
+  },
+  {
+   "query": "check spelling in selection",
+   "ids": []
+  },
+  {
+   "query": "open containing folder in explorer",
+   "ids": []
+  },
+  {
+   "query": "split line at cursor",
+   "ids": []
+  },
+  {
+   "query": "select next occurrence",
+   "ids": []
+  },
+  {
+   "query": "install new font",
+   "ids": []
+  }
+ ]
+},
+{
+ "product": "QOwnNotes",
+ "url": "https://github.com/pbek/QOwnNotes/blob/e6b4b362d1468f487ff255551a86fbb003a885b9/src/mainwindow.ui",
+ "sha256": "acda7814069494839183d2f4d7a9e360d222e239d94dd303a545d106f8168dc8",
+ "candidates": [
+  {
+   "id": "0",
+   "label": "Quit"
+  },
+  {
+   "id": "1",
+   "label": "Setup note folders / subfolders"
+  },
+  {
+   "id": "2",
+   "label": "Find text in notes"
+  },
+  {
+   "id": "3",
+   "label": "Remove current note"
+  },
+  {
+   "id": "4",
+   "label": "About QOwnNotes…"
+  },
+  {
+   "id": "5",
+   "label": "Quick Open Note…"
+  },
+  {
+   "id": "6",
+   "label": "Open Reference Note…"
+  },
+  {
+   "id": "7",
+   "label": "New note"
+  },
+  {
+   "id": "8",
+   "label": "Check for updates"
+  },
+  {
+   "id": "9",
+   "label": "Post questions, feature requests or issues"
+  },
+  {
+   "id": "10",
+   "label": "Alphabetical"
+  },
+  {
+   "id": "11",
+   "label": "By date"
+  },
+  {
+   "id": "12",
+   "label": "Settings"
+  },
+  {
+   "id": "13",
+   "label": "Show cloud note versions"
+  },
+  {
+   "id": "14",
+   "label": "Show remote trash"
+  },
+  {
+   "id": "15",
+   "label": "Select all notes"
+  },
+  {
+   "id": "16",
+   "label": "Select enclosed text"
+  },
+  {
+   "id": "17",
+   "label": "Insert text link"
+  },
+  {
+   "id": "18",
+   "label": "Find in current note"
+  },
+  {
+   "id": "19",
+   "label": "Auto format table"
+  },
+  {
+   "id": "20",
+   "label": "Duplicate text"
+  },
+  {
+   "id": "21",
+   "label": "Back in note history"
+  },
+  {
+   "id": "22",
+   "label": "Forward in note history"
+  },
+  {
+   "id": "23",
+   "label": "Previous heading"
+  },
+  {
+   "id": "24",
+   "label": "Next heading"
+  },
+  {
+   "id": "25",
+   "label": "Fold all headings"
+  },
+  {
+   "id": "26",
+   "label": "Unfold all headings"
+  },
+  {
+   "id": "27",
+   "label": "Show shortcuts"
+  },
+  {
+   "id": "28",
+   "label": "Knowledge base"
+  },
+  {
+   "id": "29",
+   "label": "Insert current date and time"
+  },
+  {
+   "id": "30",
+   "label": "Show Todo List"
+  },
+  {
+   "id": "31",
+   "label": "Export note as PDF (preview)"
+  },
+  {
+   "id": "32",
+   "label": "Export note as PDF (text)"
+  },
+  {
+   "id": "33",
+   "label": "Print note (text)"
+  },
+  {
+   "id": "34",
+   "label": "Print note (preview)"
+  },
+  {
+   "id": "35",
+   "label": "Insert image"
+  },
+  {
+   "id": "36",
+   "label": "Show changelog"
+  },
+  {
+   "id": "37",
+   "label": "Encrypt note"
+  },
+  {
+   "id": "38",
+   "label": "Edit encrypted note"
+  },
+  {
+   "id": "39",
+   "label": "Decrypt note"
+  },
+  {
+   "id": "40",
+   "label": "Open note in external editor"
+  },
+  {
+   "id": "41",
+   "label": "Export note as Markdown file"
+  },
+  {
+   "id": "42",
+   "label": "Get involved"
+  },
+  {
+   "id": "43",
+   "label": "Insert code block"
+  },
+  {
+   "id": "44",
+   "label": "Move down in note list"
+  },
+  {
+   "id": "45",
+   "label": "Move up in note list"
+  },
+  {
+   "id": "46",
+   "label": "Distraction free mode"
+  },
+  {
+   "id": "47",
+   "label": "Show toolbar"
+  },
+  {
+   "id": "48",
+   "label": "Narrow"
+  },
+  {
+   "id": "49",
+   "label": "Medium"
+  },
+  {
+   "id": "50",
+   "label": "Wide"
+  },
+  {
+   "id": "51",
+   "label": "Full"
+  },
+  {
+   "id": "52",
+   "label": "Paste html or media"
+  },
+  {
+   "id": "53",
+   "label": "Show note in file manager"
+  },
+  {
+   "id": "54",
+   "label": "Format text bold"
+  },
+  {
+   "id": "55",
+   "label": "Format text italic"
+  },
+  {
+   "id": "56",
+   "label": "Increase note text size"
+  },
+  {
+   "id": "57",
+   "label": "Decrease note text size"
+  },
+  {
+   "id": "58",
+   "label": "Reset note text size"
+  },
+  {
+   "id": "59",
+   "label": "Add tag to note"
+  },
+  {
+   "id": "60",
+   "label": "Reload note folder"
+  },
+  {
+   "id": "61",
+   "label": "Use vertical preview layout"
+  },
+  {
+   "id": "62",
+   "label": "Replace in current note"
+  },
+  {
+   "id": "63",
+   "label": "Autocomplete, solve equation or open URL"
+  },
+  {
+   "id": "64",
+   "label": "Select note folder"
+  },
+  {
+   "id": "65",
+   "label": "Reload scripting engine"
+  },
+  {
+   "id": "66",
+   "label": "Show log"
+  },
+  {
+   "id": "67",
+   "label": "Export note as HTML"
+  },
+  {
+   "id": "68",
+   "label": "IRC (Kiwi)"
+  },
+  {
+   "id": "69",
+   "label": "Insert headline from note filename"
+  },
+  {
+   "id": "70",
+   "label": "Use softwrap in note editor"
+  },
+  {
+   "id": "71",
+   "label": "Show status bar"
+  },
+  {
+   "id": "72",
+   "label": "Share note"
+  },
+  {
+   "id": "73",
+   "label": "Cycle text case"
+  },
+  {
+   "id": "74",
+   "label": "Markdown cheatsheet"
+  },
+  {
+   "id": "75",
+   "label": "Strike out text"
+  },
+  {
+   "id": "76",
+   "label": "Use one column mode"
+  },
+  {
+   "id": "77",
+   "label": "Show menu bar"
+  },
+  {
+   "id": "78",
+   "label": "Split note at cursor position"
+  },
+  {
+   "id": "79",
+   "label": "Show note list under tag panel"
+  },
+  {
+   "id": "80",
+   "label": "Donate"
+  },
+  {
+   "id": "81",
+   "label": "Find text in notes in all tags / subfolders"
+  },
+  {
+   "id": "82",
+   "label": "Import notes from Evernote"
+  },
+  {
+   "id": "83",
+   "label": "Import notes from text files"
+  },
+  {
+   "id": "84",
+   "label": "Manage stored image files"
+  },
+  {
+   "id": "85",
+   "label": "Telegram"
+  },
+  {
+   "id": "86",
+   "label": "Matrix (Element)"
+  },
+  {
+   "id": "87",
+   "label": "Gitter"
+  },
+  {
+   "id": "88",
+   "label": "Unlock panels"
+  },
+  {
+   "id": "89",
+   "label": "Reattach floating panels"
+  },
+  {
+   "id": "90",
+   "label": "Remove current layout"
+  },
+  {
+   "id": "91",
+   "label": "Add new layout"
+  },
+  {
+   "id": "92",
+   "label": "Rename current layout"
+  },
+  {
+   "id": "93",
+   "label": "Switch to previous layout"
+  },
+  {
+   "id": "94",
+   "label": "Manage layouts"
+  },
+  {
+   "id": "95",
+   "label": "Show all panels"
+  },
+  {
+   "id": "96",
+   "label": "Find action"
+  },
+  {
+   "id": "97",
+   "label": "Redo last action"
+  },
+  {
+   "id": "98",
+   "label": "Insert table"
+  },
+  {
+   "id": "99",
+   "label": "Insert block quote"
+  },
+  {
+   "id": "100",
+   "label": "Insert checkbox list item"
+  },
+  {
+   "id": "101",
+   "label": "Insert footnote"
+  },
+  {
+   "id": "102",
+   "label": "Search selected text on the web"
+  },
+  {
+   "id": "103",
+   "label": "Delete line"
+  },
+  {
+   "id": "104",
+   "label": "Delete word"
+  },
+  {
+   "id": "105",
+   "label": "Copy note headline"
+  },
+  {
+   "id": "106",
+   "label": "Open note in different window"
+  },
+  {
+   "id": "107",
+   "label": "Save modified notes"
+  },
+  {
+   "id": "108",
+   "label": "Ascending"
+  },
+  {
+   "id": "109",
+   "label": "Descending"
+  },
+  {
+   "id": "110",
+   "label": "Show note git versions"
+  },
+  {
+   "id": "111",
+   "label": "Show note git versions externally"
+  },
+  {
+   "id": "112",
+   "label": "Find scripts in script repository"
+  },
+  {
+   "id": "113",
+   "label": "Script settings"
+  },
+  {
+   "id": "114",
+   "label": "Insert attachment"
+  },
+  {
+   "id": "115",
+   "label": "Allow all note editing"
+  },
+  {
+   "id": "116",
+   "label": "Check for script updates"
+  },
+  {
+   "id": "117",
+   "label": "Show local trash"
+  },
+  {
+   "id": "118",
+   "label": "Jump to note edit panel"
+  },
+  {
+   "id": "119",
+   "label": "Manage stored attachments"
+  },
+  {
+   "id": "120",
+   "label": "Jump to note subfolder panel"
+  },
+  {
+   "id": "121",
+   "label": "Jump to tags panel"
+  },
+  {
+   "id": "122",
+   "label": "Jump to note list panel"
+  },
+  {
+   "id": "123",
+   "label": "Activate context menu"
+  },
+  {
+   "id": "124",
+   "label": "Import bookmarks from server"
+  },
+  {
+   "id": "125",
+   "label": "Toggle full-screen mode"
+  },
+  {
+   "id": "126",
+   "label": "Typewriter mode"
+  },
+  {
+   "id": "127",
+   "label": "Check spelling"
+  },
+  {
+   "id": "128",
+   "label": "Automatically detect"
+  },
+  {
+   "id": "129",
+   "label": "Manage dictionaries"
+  },
+  {
+   "id": "130",
+   "label": "Check grammar with LanguageTool"
+  },
+  {
+   "id": "131",
+   "label": "Check grammar with Harper"
+  },
+  {
+   "id": "132",
+   "label": "Custom"
+  },
+  {
+   "id": "133",
+   "label": "Show/Hide application"
+  },
+  {
+   "id": "134",
+   "label": "Previous note tab"
+  },
+  {
+   "id": "135",
+   "label": "Next note tab"
+  },
+  {
+   "id": "136",
+   "label": "Open note tabs…"
+  },
+  {
+   "id": "137",
+   "label": "Tab 1"
+  },
+  {
+   "id": "138",
+   "label": "Tab 2"
+  },
+  {
+   "id": "139",
+   "label": "Tab 3"
+  },
+  {
+   "id": "140",
+   "label": "Tab 4"
+  },
+  {
+   "id": "141",
+   "label": "Tab 5"
+  },
+  {
+   "id": "142",
+   "label": "Tab 6"
+  },
+  {
+   "id": "143",
+   "label": "Tab 7"
+  },
+  {
+   "id": "144",
+   "label": "Tab 8"
+  },
+  {
+   "id": "145",
+   "label": "Last tab"
+  },
+  {
+   "id": "146",
+   "label": "Close current note tab"
+  },
+  {
+   "id": "147",
+   "label": "New note in new tab"
+  },
+  {
+   "id": "148",
+   "label": "Toggle note pinning of current tab"
+  },
+  {
+   "id": "149",
+   "label": "Store bookmark at slot 1"
+  },
+  {
+   "id": "150",
+   "label": "Store bookmark at slot 2"
+  },
+  {
+   "id": "151",
+   "label": "Store bookmark at slot 3"
+  },
+  {
+   "id": "152",
+   "label": "Store bookmark at slot 4"
+  },
+  {
+   "id": "153",
+   "label": "Store bookmark at slot 5"
+  },
+  {
+   "id": "154",
+   "label": "Store bookmark at slot 6"
+  },
+  {
+   "id": "155",
+   "label": "Store bookmark at slot 7"
+  },
+  {
+   "id": "156",
+   "label": "Store bookmark at slot 8"
+  },
+  {
+   "id": "157",
+   "label": "Store bookmark at slot 9"
+  },
+  {
+   "id": "158",
+   "label": "Go to bookmark at slot 1"
+  },
+  {
+   "id": "159",
+   "label": "Go to bookmark at slot 2"
+  },
+  {
+   "id": "160",
+   "label": "Go to bookmark at slot 3"
+  },
+  {
+   "id": "161",
+   "label": "Go to bookmark at slot 4"
+  },
+  {
+   "id": "162",
+   "label": "Go to bookmark at slot 5"
+  },
+  {
+   "id": "163",
+   "label": "Go to bookmark at slot 6"
+  },
+  {
+   "id": "164",
+   "label": "Go to bookmark at slot 7"
+  },
+  {
+   "id": "165",
+   "label": "Go to bookmark at slot 8"
+  },
+  {
+   "id": "166",
+   "label": "Go to bookmark at slot 9"
+  },
+  {
+   "id": "167",
+   "label": "Note bookmarks"
+  },
+  {
+   "id": "168",
+   "label": "Format text underline"
+  },
+  {
+   "id": "169",
+   "label": "Jump to navigation panel"
+  },
+  {
+   "id": "170",
+   "label": "Insert note link"
+  },
+  {
+   "id": "171",
+   "label": "Insert note embed…"
+  },
+  {
+   "id": "172",
+   "label": "Import notes from Joplin"
+  },
+  {
+   "id": "173",
+   "label": "Toggle always-on-top mode"
+  },
+  {
+   "id": "174",
+   "label": "Load Todo List items"
+  },
+  {
+   "id": "175",
+   "label": "Insert Nextcloud Deck card link"
+  },
+  {
+   "id": "176",
+   "label": "Copy absolute path of note"
+  },
+  {
+   "id": "177",
+   "label": "Move up in subfolder list"
+  },
+  {
+   "id": "178",
+   "label": "Move down in subfolder list"
+  },
+  {
+   "id": "179",
+   "label": "Move up in tag list"
+  },
+  {
+   "id": "180",
+   "label": "Move down in tag list"
+  },
+  {
+   "id": "181",
+   "label": "Enable AI support"
+  },
+  {
+   "id": "182",
+   "label": "Manage Nextcloud Deck cards"
+  },
+  {
+   "id": "183",
+   "label": "Send clipboard"
+  },
+  {
+   "id": "184",
+   "label": "Send clipboard as text"
+  },
+  {
+   "id": "185",
+   "label": "Toggle checkbox(es)"
+  },
+  {
+   "id": "186",
+   "label": "1. 2. 3. list"
+  },
+  {
+   "id": "187",
+   "label": "a. b. c. list"
+  },
+  {
+   "id": "188",
+   "label": "- list"
+  },
+  {
+   "id": "189",
+   "label": "Create checkbox list"
+  },
+  {
+   "id": "190",
+   "label": "Clear list formatting"
+  },
+  {
+   "id": "191",
+   "label": "Order checkboxes"
+  },
+  {
+   "id": "192",
+   "label": "Increase heading depth"
+  },
+  {
+   "id": "193",
+   "label": "Decrease heading depth"
+  },
+  {
+   "id": "194",
+   "label": "Copy code block"
+  }
+ ],
+ "examples": [
+  {
+   "query": "delete this note",
+   "ids": [
+    "3"
+   ]
+  },
+  {
+   "query": "show versions in the cloud",
+   "ids": [
+    "13"
+   ]
+  },
+  {
+   "query": "view remote recycle bin",
+   "ids": [
+    "14"
+   ]
+  },
+  {
+   "query": "go back in note history",
+   "ids": [
+    "21"
+   ]
+  },
+  {
+   "query": "jump to following heading",
+   "ids": [
+    "24"
+   ]
+  },
+  {
+   "query": "collapse all headings",
+   "ids": [
+    "25"
+   ]
+  },
+  {
+   "query": "add timestamp",
+   "ids": [
+    "29"
+   ]
+  },
+  {
+   "query": "remove encryption from note",
+   "ids": [
+    "39"
+   ]
+  },
+  {
+   "query": "edit note in another app",
+   "ids": [
+    "40"
+   ]
+  },
+  {
+   "query": "save note as markdown",
+   "ids": [
+    "41"
+   ]
+  },
+  {
+   "query": "focus without distractions",
+   "ids": [
+    "46"
+   ]
+  },
+  {
+   "query": "reveal note in file browser",
+   "ids": [
+    "53"
+   ]
+  },
+  {
+   "query": "make note text larger",
+   "ids": [
+    "56"
+   ]
+  },
+  {
+   "query": "export note to html",
+   "ids": [
+    "67"
+   ]
+  },
+  {
+   "query": "split note here",
+   "ids": [
+    "78"
+   ]
+  },
+  {
+   "query": "load evernote notes",
+   "ids": [
+    "82"
+   ]
+  },
+  {
+   "query": "insert tabel",
+   "ids": [
+    "98"
+   ]
+  },
+  {
+   "query": "view local trash",
+   "ids": [
+    "117"
+   ]
+  },
+  {
+   "query": "pin current note tab",
+   "ids": [
+    "147"
+   ]
+  },
+  {
+   "query": "copy code block",
+   "ids": [
+    "194"
+   ]
+  },
+  {
+   "query": "merge two notes",
+   "ids": []
+  },
+  {
+   "query": "read current note aloud",
+   "ids": []
+  },
+  {
+   "query": "export note to epub",
+   "ids": []
+  },
+  {
+   "query": "schedule reminder for tomorrow",
+   "ids": []
+  },
+  {
+   "query": "translate note to english",
+   "ids": []
+  },
+  {
+   "query": "insert voice recording",
+   "ids": []
+  },
+  {
+   "query": "remove duplicate notes",
+   "ids": []
+  },
+  {
+   "query": "export all tags to csv",
+   "ids": []
+  },
+  {
+   "query": "add digital signature",
+   "ids": []
+  },
+  {
+   "query": "import notes from notion",
+   "ids": []
+  },
+  {
+   "query": "print all notes",
+   "ids": []
+  },
+  {
+   "query": "compress image attachments",
+   "ids": []
+  },
+  {
+   "query": "lock all panels",
+   "ids": []
+  },
+  {
+   "query": "sort notes by file size",
+   "ids": []
+  },
+  {
+   "query": "restore deleted tags",
+   "ids": []
+  },
+  {
+   "query": "convert text to speech",
+   "ids": []
+  },
+  {
+   "query": "download new font",
+   "ids": []
+  },
+  {
+   "query": "compare notes side by side",
+   "ids": []
+  },
+  {
+   "query": "draw a diagram",
+   "ids": []
+  },
+  {
+   "query": "open command line terminal",
+   "ids": []
+  }
+ ]
+},
+{
+ "product": "OpenShot",
+ "url": "https://github.com/OpenShot/openshot-qt/blob/9c047ff78b0f269928a23d492f7808d7b92aaa2c/src/windows/ui/main-window.ui",
+ "sha256": "29136b34eb392b250d4c38ca44b131c2796bdd0af1c54493606fca1d45f3ecca",
+ "candidates": [
+  {
+   "id": "0",
+   "label": "New Project"
+  },
+  {
+   "id": "1",
+   "label": "Open Project..."
+  },
+  {
+   "id": "2",
+   "label": "Save Project"
+  },
+  {
+   "id": "3",
+   "label": "Undo"
+  },
+  {
+   "id": "4",
+   "label": "Save Project As..."
+  },
+  {
+   "id": "5",
+   "label": "Export Files"
+  },
+  {
+   "id": "6",
+   "label": "Import Files..."
+  },
+  {
+   "id": "7",
+   "label": "Import Image Sequence..."
+  },
+  {
+   "id": "8",
+   "label": "Import New Transition..."
+  },
+  {
+   "id": "9",
+   "label": "Redo"
+  },
+  {
+   "id": "10",
+   "label": "Remove Clip"
+  },
+  {
+   "id": "11",
+   "label": "Remove Transition"
+  },
+  {
+   "id": "12",
+   "label": "Export Video"
+  },
+  {
+   "id": "13",
+   "label": "Upload Video"
+  },
+  {
+   "id": "14",
+   "label": "Quit"
+  },
+  {
+   "id": "15",
+   "label": "Add Track"
+  },
+  {
+   "id": "16",
+   "label": "Preferences"
+  },
+  {
+   "id": "17",
+   "label": "Play"
+  },
+  {
+   "id": "18",
+   "label": "Jump To Start"
+  },
+  {
+   "id": "19",
+   "label": "Rewind"
+  },
+  {
+   "id": "20",
+   "label": "Fast Forward"
+  },
+  {
+   "id": "21",
+   "label": "Jump To End"
+  },
+  {
+   "id": "22",
+   "label": "Save Current Frame"
+  },
+  {
+   "id": "23",
+   "label": "Enable Razor"
+  },
+  {
+   "id": "24",
+   "label": "Enable Timing"
+  },
+  {
+   "id": "25",
+   "label": "Disable Snapping"
+  },
+  {
+   "id": "26",
+   "label": "Disable Auto Keyframes"
+  },
+  {
+   "id": "27",
+   "label": "Add Marker"
+  },
+  {
+   "id": "28",
+   "label": "Previous Marker"
+  },
+  {
+   "id": "29",
+   "label": "Next Marker"
+  },
+  {
+   "id": "30",
+   "label": "Center on Playhead"
+  },
+  {
+   "id": "31",
+   "label": "Show All"
+  },
+  {
+   "id": "32",
+   "label": "Video"
+  },
+  {
+   "id": "33",
+   "label": "Audio"
+  },
+  {
+   "id": "34",
+   "label": "Image"
+  },
+  {
+   "id": "35",
+   "label": "Clear"
+  },
+  {
+   "id": "36",
+   "label": "Remove Gap"
+  },
+  {
+   "id": "37",
+   "label": "Remove All Gaps"
+  },
+  {
+   "id": "38",
+   "label": "Common"
+  },
+  {
+   "id": "39",
+   "label": "Zoom In"
+  },
+  {
+   "id": "40",
+   "label": "Zoom Out"
+  },
+  {
+   "id": "41",
+   "label": "Title"
+  },
+  {
+   "id": "42",
+   "label": "Animated Title"
+  },
+  {
+   "id": "43",
+   "label": "Fullscreen"
+  },
+  {
+   "id": "44",
+   "label": "Toolbar"
+  },
+  {
+   "id": "45",
+   "label": "About OpenShot"
+  },
+  {
+   "id": "46",
+   "label": "Thumbnail View"
+  },
+  {
+   "id": "47",
+   "label": "Details View"
+  },
+  {
+   "id": "48",
+   "label": "Report a Bug..."
+  },
+  {
+   "id": "49",
+   "label": "Ask a Question..."
+  },
+  {
+   "id": "50",
+   "label": "Translate this Application..."
+  },
+  {
+   "id": "51",
+   "label": "Donate"
+  },
+  {
+   "id": "52",
+   "label": "Contents"
+  },
+  {
+   "id": "53",
+   "label": "Join our Community..."
+  },
+  {
+   "id": "54",
+   "label": "Simple View"
+  },
+  {
+   "id": "55",
+   "label": "Color View"
+  },
+  {
+   "id": "56",
+   "label": "Choose Profile"
+  },
+  {
+   "id": "57",
+   "label": "Add to Timeline"
+  },
+  {
+   "id": "58",
+   "label": "Preview File"
+  },
+  {
+   "id": "59",
+   "label": "Remove from Project"
+  },
+  {
+   "id": "60",
+   "label": "File Properties"
+  },
+  {
+   "id": "61",
+   "label": "Remove Track"
+  },
+  {
+   "id": "62",
+   "label": "Remove Marker"
+  },
+  {
+   "id": "63",
+   "label": "Add Track Above"
+  },
+  {
+   "id": "64",
+   "label": "Add Track Below"
+  },
+  {
+   "id": "65",
+   "label": "Remove Effect"
+  },
+  {
+   "id": "66",
+   "label": "Split File"
+  },
+  {
+   "id": "67",
+   "label": "Properties"
+  },
+  {
+   "id": "68",
+   "label": "Rename Track"
+  },
+  {
+   "id": "69",
+   "label": "Tutorial"
+  },
+  {
+   "id": "70",
+   "label": "Create Animation"
+  },
+  {
+   "id": "71",
+   "label": "Lock Track"
+  },
+  {
+   "id": "72",
+   "label": "Unlock Track"
+  },
+  {
+   "id": "73",
+   "label": "Edit Title"
+  },
+  {
+   "id": "74",
+   "label": "Clear All"
+  },
+  {
+   "id": "75",
+   "label": "Duplicate"
+  },
+  {
+   "id": "76",
+   "label": "History"
+  },
+  {
+   "id": "77",
+   "label": "Import EDL"
+  },
+  {
+   "id": "78",
+   "label": "Import XML (Final Cut Pro)"
+  },
+  {
+   "id": "79",
+   "label": "Export EDL"
+  },
+  {
+   "id": "80",
+   "label": "Export XML (Final Cut Pro)"
+  },
+  {
+   "id": "81",
+   "label": "Clear Recent Projects"
+  },
+  {
+   "id": "82",
+   "label": "Insert Caption"
+  },
+  {
+   "id": "83",
+   "label": "Waveform"
+  },
+  {
+   "id": "84",
+   "label": "Optimized Videos"
+  }
+ ],
+ "examples": [
+  {
+   "query": "import numbered images",
+   "ids": [
+    "7"
+   ]
+  },
+  {
+   "query": "load a transition",
+   "ids": [
+    "8"
+   ]
+  },
+  {
+   "query": "render a video",
+   "ids": [
+    "12"
+   ]
+  },
+  {
+   "query": "go to beginning of timeline",
+   "ids": [
+    "18"
+   ]
+  },
+  {
+   "query": "skip to the end",
+   "ids": [
+    "21"
+   ]
+  },
+  {
+   "query": "export this frame",
+   "ids": [
+    "22"
+   ]
+  },
+  {
+   "query": "turn snapping off",
+   "ids": [
+    "25"
+   ]
+  },
+  {
+   "query": "stop automatic keyframes",
+   "ids": [
+    "26"
+   ]
+  },
+  {
+   "query": "jump to following marker",
+   "ids": [
+    "29"
+   ]
+  },
+  {
+   "query": "center on playhead",
+   "ids": [
+    "30"
+   ]
+  },
+  {
+   "query": "close every gap",
+   "ids": [
+    "37"
+   ]
+  },
+  {
+   "query": "add moving title",
+   "ids": [
+    "42"
+   ]
+  },
+  {
+   "query": "preview media file",
+   "ids": [
+    "58"
+   ]
+  },
+  {
+   "query": "insert track underneath",
+   "ids": [
+    "64"
+   ]
+  },
+  {
+   "query": "delete effect",
+   "ids": [
+    "65"
+   ]
+  },
+  {
+   "query": "rename trak",
+   "ids": [
+    "68"
+   ]
+  },
+  {
+   "query": "prevent edits to track",
+   "ids": [
+    "71"
+   ]
+  },
+  {
+   "query": "unlock track",
+   "ids": [
+    "72"
+   ]
+  },
+  {
+   "query": "bring in final cut xml",
+   "ids": [
+    "78"
+   ]
+  },
+  {
+   "query": "add a caption",
+   "ids": [
+    "82"
+   ]
+  },
+  {
+   "query": "auto transcribe audio",
+   "ids": []
+  },
+  {
+   "query": "export animated gif",
+   "ids": []
+  },
+  {
+   "query": "rotate clip counterclockwise",
+   "ids": []
+  },
+  {
+   "query": "reverse selected clip",
+   "ids": []
+  },
+  {
+   "query": "normalize audio loudness",
+   "ids": []
+  },
+  {
+   "query": "record microphone input",
+   "ids": []
+  },
+  {
+   "query": "mute a track",
+   "ids": []
+  },
+  {
+   "query": "add crossfade between clips",
+   "ids": []
+  },
+  {
+   "query": "group selected clips",
+   "ids": []
+  },
+  {
+   "query": "detach audio track",
+   "ids": []
+  },
+  {
+   "query": "align clips by sound",
+   "ids": []
+  },
+  {
+   "query": "remove microphone hiss",
+   "ids": []
+  },
+  {
+   "query": "change video playback speed",
+   "ids": []
+  },
+  {
+   "query": "show dropped frame count",
+   "ids": []
+  },
+  {
+   "query": "convert captions to srt",
+   "ids": []
+  },
+  {
+   "query": "split stereo channels",
+   "ids": []
+  },
+  {
+   "query": "schedule video upload",
+   "ids": []
+  },
+  {
+   "query": "move marker to cursor",
+   "ids": []
+  },
+  {
+   "query": "import subtitles from web",
+   "ids": []
+  },
+  {
+   "query": "delete all unused clips",
+   "ids": []
+  }
+ ]
+}
+]
